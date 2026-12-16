@@ -3,103 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gilang & Zahra - 12 Maret 2028</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<title>Gilang & Zahra - Undangan Pernikahan</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
-body{background:#fdfaf6;color:#333;text-align:center;overflow-x:hidden}
-.cover{min-height:100vh;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.6)),url('foto-cover.jpg') center/cover;display:flex;flex-direction:column;justify-content:center;align-items:center;color:white;padding:20px;position:relative}
-.cover h1{font-family:'Great Vibes',cursive;font-size:60px;line-height:1.1;animation:zoom 2s ease}
-.cover p{letter-spacing:3px;margin:10px 0}
-@keyframes zoom{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
-@keyframes goyang{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-.btn{background:#c9a24b;color:white;border:none;padding:14px 28px;border-radius:30px;font-size:16px;cursor:pointer;margin-top:20px;animation:goyang 1.8s infinite}
-.section{padding:50px 20px;max-width:700px;margin:auto;opacity:0;transform:translateY(30px);transition:1s}
-.section.muncul{opacity:1;transform:translateY(0)}
-.card{background:white;border:1px solid #eadfc8;border-radius:20px;padding:25px;margin:15px 0;box-shadow:0 5px 20px rgba(0,0,0,.05)}
-.ayat{background:#fff8e7;border:1px solid #eadfc8;border-radius:20px;padding:30px 20px}
-h2{font-family:'Great Vibes',cursive;font-size:42px;color:#a67c2e}
-.countdown{display:flex;justify-content:center;gap:10px;margin:20px 0}
-.countdown div{background:#a67c2e;color:white;padding:15px;border-radius:15px;min-width:70px}
-.countdown b{font-size:24px;display:block}
-img{width:100%;border-radius:15px;margin:10px 0;transition:.5s}
-img:hover{transform:scale(1.03)}
-input,textarea,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ddd}
-.hati{position:absolute;top:-20px;animation:jatuh linear infinite;color:#ffd700;font-size:22px}
-@keyframes jatuh{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
-#musikBtn{position:fixed;bottom:20px;right:20px;background:#c9a24b;color:white;border:none;width:50px;height:50px;border-radius:50%;font-size:22px;z-index:99;cursor:pointer}
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:100}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Georgia', serif; }
+body { background: #0a0a0a; color: #fff; text-align: center; overflow-x: hidden; }
+.gold { color: #d4af37; }
+.cover { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.85)), url('foto-cover.jpg'); background-size: cover; background-position: center; }
+.cover h1 { font-size: 52px; line-height: 1.1; margin: 10px 0; }
+.cover p { color: #d4af37; letter-spacing: 3px; font-size: 14px; text-transform: uppercase; }
+.btn-gold { background: #d4af37; color: #000; border: none; padding: 14px 28px; border-radius: 30px; font-weight: bold; font-size: 16px; cursor: pointer; margin-top: 25px; }
+.section { padding: 50px 20px; max-width: 700px; margin: 0 auto; }
+.section h2 { color: #d4af37; font-size: 32px; margin-bottom: 15px; }
+.card { background: #1a1a1a; border: 1px solid #d4af37; border-radius: 15px; padding: 25px; margin: 15px 0; }
+.card h3 { color: #d4af37; margin-bottom: 8px; }
+input, select, textarea { width: 100%; padding: 13px; margin: 8px 0; border-radius: 10px; border: 1px solid #444; background: #222; color: #fff; font-size: 15px; }
+.music-btn { position: fixed; bottom: 20px; right: 20px; width: 55px; height: 55px; border-radius: 50%; background: #d4af37; border: none; font-size: 22px; cursor: pointer; z-index: 999; box-shadow: 0 0 15px rgba(212,175,55,0.7); }
+.hidden { display: none; }
+img { width: 100%; border-radius: 12px; margin-top: 10px; }
+.countdown { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+.countdown div { background: #1a1a1a; border: 1px solid #d4af37; padding: 12px; border-radius: 10px; min-width: 70px; }
+.countdown b { display: block; font-size: 26px; color: #d4af37; }
 </style>
 </head>
 <body>
-<div id="confetti"></div>
-<audio id="lagu" loop><source src="musik.mp3" type="audio/mpeg"></audio>
-<button id="musikBtn" onclick="toggleMusik()">🎵</button>
 
-<div class="cover">
-<div class="hati" style="left:10%;animation-duration:4s">💛</div>
-<div class="hati" style="left:30%;animation-duration:6s">🤍</div>
-<div class="hati" style="left:55%;animation-duration:5s">💛</div>
-<div class="hati" style="left:80%;animation-duration:7s">🤍</div>
-<p>THE WEDDING OF</p>
-<h1>Gilang Anjari<br>&<br>Zahra Nur Aprini</h1>
-<p>MINGGU, 12 MARET 2028</p>
-<p>Kepada Yth Bapak / Ibu / Saudara/i</p>
-<h3 id="guestName">Tamu Undangan</h3>
-<button class="btn" onclick="bukaUndangan()">💌 Buka Undangan</button>
-<p style="font-size:12px;margin-top:15px">🎵 Wedding Ceremony - AtlasAudio</p>
+<audio id="musik" loop>
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" onclick="toggleMusik()">🎵</button>
+
+<!-- COVER -->
+<div class="cover" id="cover">
+  <p>The Wedding Of</p>
+  <h1>Gilang<br><span class="gold">&</span><br>Zahra</h1>
+  <p style="margin-top:15px; letter-spacing:2px;">MINGGU, 28 DESEMBER 2026 • DEPOK</p>
+  <p style="margin-top:20px; color:#fff; text-transform:none; letter-spacing:0;">Kepada Yth.<br><b>Bapak / Ibu / Saudara/i</b><br>Tamu Undangan</p>
+  <button class="btn-gold" onclick="bukaUndangan()">✉️ Buka Undangan</button>
 </div>
 
-<div id="isi">
-<div class="section">
-<div class="ayat">
-<p style="font-size:28px;line-height:1.9">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً</p>
-<p style="margin-top:12px;color:#555;font-style:italic">Wa min āyātihī an khalaqa lakum min anfusikum azwājā litaskunū ilaihā wa ja'ala bainakum mawaddataw wa raḥmah</p>
-<p style="margin-top:12px">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p>
-<p style="margin-top:10px;color:#a67c2e"><b>- QS. Ar-Rum: 21 -</b></p>
-</div>
-</div>
+<!-- ISI -->
+<div id="isi" class="hidden">
+  <div class="section">
+    <p class="gold">Assalamu'alaikum Wr. Wb.</p>
+    <p style="margin-top:10px; line-height:1.7;">Dengan memohon rahmat Allah SWT, kami bermaksud menyempurnakan separuh agama kami dalam ikatan suci pernikahan.</p>
+    <h1 style="margin-top:25px;">Gilang <span class="gold">&</span> Zahra</h1>
+  </div>
 
-<div class="section"><h2>Assalamu'alaikum Wr. Wb.</h2><p>Dengan memohon rahmat & ridha Allah SWT, kami bermaksud menyempurnakan separuh agama kami dalam ikatan suci pernikahan.</p>
-<div class="card">
-<h2>Gilang Anjari</h2>
-<p>Putra dari pasangan</p>
-<p style="margin-top:8px"><b>Bpk. Jamhari</b></p>
-<p>&</p>
-<p><b>Ibu Rini Zulia</b></p>
-</div>
-<div style="font-size:30px;color:#a67c2e">&</div>
-<div class="card">
-<h2>Zahra Nur Aprini</h2>
-<p>Putri dari pasangan</p>
-<p style="margin-top:8px"><b>Bpk. Muhammad Apip</b></p>
-<p>&</p>
-<p><b>Ibu Sumarni</b></p>
-</div></div>
+  <div class="section">
+    <h2>Menuju Hari Bahagia</h2>
+    <div class="countdown">
+      <div><b id="d">0</b>Hari</div>
+      <div><b id="h">0</b>Jam</div>
+      <div><b id="m">0</b>Menit</div>
+      <div><b id="s">0</b>Detik</div>
+    </div>
+  </div>
 
-<div class="section"><h2>Hitung Mundur</h2><div class="countdown"><div><b id="d">0</b>Hari</div><div><b id="h">0</b>Jam</div><div><b id="m">0</b>Menit</div><div><b id="s">0</b>Detik</div></div></div>
+  <div class="section">
+    <h2>Akad & Resepsi</h2>
+    <div class="card">
+      <h3>💍 Akad Nikah</h3>
+      <p>Minggu, 28 Desember 2026<br>08.00 - 10.00 WIB<br>Depok, Jawa Barat</p>
+    </div>
+    <div class="card">
+      <h3>🎉 Resepsi</h3>
+      <p>Minggu, 28 Desember 2026<br>11.00 - 13.00 WIB<br>Depok, Jawa Barat</p>
+    </div>
+    <a href="https://maps.google.com/?q=Depok" target="_blank"><button class="btn-gold">📍 Lihat Lokasi</button></a>
+  </div>
 
-<div class="section"><h2>Save The Date</h2><div class="card"><h3>AKAD & RESEPSI</h3><p><b>Minggu, 12 Maret 2028</b></p><p><b>08.00 WIB - Selesai</b></p><p>Jl. Arif Rahman Hakim, Desa Sindanglaut,<br>Blok Wage RT 003 RW 004,<br>Kec. Lemahabang, Kab. Cirebon</p><p style="font-size:13px;margin-top:10px;line-height:1.6"><b>Patokan Paling Gampang:</b><br>Depan <b>Alun-Alun Desa Sindanglaut</b>, ada <b>gang masuk</b>,<br>masuk gang lurus <b>100 meter</b>,<br><b>rumah tingkat di sebelah kanan</b>, itu rumahnya.</p><a href="https://www.google.com/maps/dir/?api=1&destination=-6.836400,108.620500" target="_blank"><button class="btn">📍 Lihat Lokasi di Google Maps</button></a></div></div>
+  <div class="section">
+    <h2>Galeri</h2>
+    <img src="foto-cover.jpg" alt="Gilang & Zahra">
+    <p style="margin-top:10px; color:#aaa;">Momen bahagia kami</p>
+  </div>
 
-<div class="section"><h2>Lokasi Acara</h2><div class="card"><p><b>Scan Barcode Ini Untuk Ke Lokasi</b></p><img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://www.google.com/maps/dir/?api=1%26destination=-6.836400,108.620500" style="width:220px"><p style="font-size:13px">Scan pake kamera HP, langsung kebuka Google Maps<br>Patokan: Depan Alun-Alun Sindanglaut, gang masuk, 100 meter, rumah tingkat kanan</p><a href="https://www.google.com/maps/search/?api=1&query=-6.836400,108.620500" target="_blank"><button class="btn">📍 Buka Google Maps</button></a><br><a href="https://www.google.com/maps/dir/?api=1&destination=-6.836400,108.620500" target="_blank"><button class="btn" style="background:#25D366">🚗 Petunjuk Jalan Ke Rumah Tingkat</button></a></div></div>
+  <div class="section">
+    <h2>RSVP</h2>
+    <p style="margin-bottom:15px; color:#ccc;">Konfirmasi kehadiranmu ya, langsung masuk ke WhatsApp Gilang.</p>
+    <form onsubmit="kirimRSVP(event)">
+      <input id="nama" type="text" placeholder="Nama Kamu" required>
+      <select id="hadir">
+        <option value="Hadir">Hadir</option>
+        <option value="Tidak Hadir">Tidak Hadir</option>
+      </select>
+      <input id="jumlah" type="number" placeholder="Jumlah Tamu (contoh: 2)" value="1" min="1">
+      <textarea id="pesan" placeholder="Ucapan / Pesan buat Gilang & Zahra"></textarea>
+      <button class="btn-gold" type="submit" style="width:100%;">Kirim RSVP via WhatsApp</button>
+    </form>
+    <p style="margin-top:10px; font-size:13px; color:#888;">Klik Kirim, WhatsApp akan terbuka otomatis ke nomor 0821-2093-1747</p>
+  </div>
 
-<div class="section"><h2>Galeri Kami</h2><img src="foto-gilang.jpg"><img src="foto-zahra.jpg"></div>
-
-<div class="section"><h2>Amplop Digital</h2><p>Buat yang berhalangan hadir, bisa kirim tanda kasih lewat sini 🙏</p><div class="card"><p style="font-size:30px">💳</p><h3>BANK MANDIRI</h3><p style="font-size:22px"><b>1760002750279</b></p><p>An. Gilang Anjari</p><button class="btn" onclick="navigator.clipboard.writeText('1760002750279');alert('Nomor rekening Mandiri tersalin!')">📋 Salin Nomor Rekening</button></div><p style="font-size:13px">Terima kasih banyak atas doa & tanda kasihnya 🤍</p></div>
-
-<div class="section"><h2>Konfirmasi Kehadiran</h2><div class="card"><input placeholder="Nama Kamu"><select><option>Hadir</option><option>Berhalangan</option></select><textarea placeholder="Tulis ucapan romantis untuk mempelai..."></textarea><button class="btn" onclick="alert('Terima kasih! Ucapan kamu sudah terkirim.')">Kirim RSVP 💌</button></div></div>
-
-<div class="section"><p>Merupakan suatu kehormatan & kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p><h2>Gilang & Zahra</h2><p>12 Maret 2028 • Sindanglaut, Cirebon</p></div>
+  <div class="section">
+    <p class="gold">Terima Kasih</p>
+    <p style="margin-top:10px;">Gilang & Zahra</p>
+    <p style="color:#888; font-size:13px; margin-top:20px;">Dibuat dengan ❤️</p>
+  </div>
 </div>
 
 <script>
-const params=new URLSearchParams(window.location.search);const to=params.get('to');if(to){document.getElementById('guestName').innerText=decodeURIComponent(to.replace(/\+/g,' '));}
-const target=new Date('2028-03-12T08:00:00+07:00').getTime();
-setInterval(()=>{const diff=target-new Date().getTime();if(diff>0){document.getElementById('d').innerText=Math.floor(diff/(1000*60*60*24));document.getElementById('h').innerText=Math.floor((diff%(1000*60*60*24))/(1000*60*60));document.getElementById('m').innerText=Math.floor((diff%(1000*60*60))/(1000*60));document.getElementById('s').innerText=Math.floor((diff%(1000*60))/1000);}},1000);
-function bukaUndangan(){document.getElementById('isi').scrollIntoView({behavior:'smooth'});document.getElementById('lagu').play();confettiEmas();}
-function toggleMusik(){const a=document.getElementById('lagu');if(a.paused){a.play();}else{a.pause();}}
-function confettiEmas(){const c=document.getElementById('confetti');for(let i=0;i<80;i++){const s=document.createElement('span');s.innerText='✨';s.style.position='absolute';s.style.left=Math.random()*100+'%';s.style.top='-20px';s.style.fontSize=(14+Math.random()*18)+'px';c.appendChild(s);let y=-20;let it=setInterval(()=>{y+=6;s.style.top=y+'px';if(y>window.innerHeight){clearInterval(it);s.remove();}},30);}}
-const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('muncul')})});document.querySelectorAll('.section').forEach(s=>obs.observe(s));
+var audio = document.getElementById('musik');
+function bukaUndangan() {
+  document.getElementById('isi').classList.remove('hidden');
+  document.getElementById('cover').scrollIntoView();
+  window.scrollTo({top: document.getElementById('isi').offsetTop, behavior: 'smooth'});
+  audio.play().catch(function(){});
+}
+function toggleMusik() {
+  if (audio.paused) { audio.play(); } else { audio.pause(); }
+}
+function kirimRSVP(event) {
+  event.preventDefault();
+  var nama = document.getElementById('nama').value;
+  var hadir = document.getElementById('hadir').value;
+  var jumlah = document.getElementById('jumlah').value;
+  var pesan = document.getElementById('pesan').value;
+  var teks = "Halo Gilang & Zahra, saya " + nama + ", konfirmasi " + hadir + " (" + jumlah + " orang). Pesan: " + pesan;
+  window.open("https://wa.me/6282120931747?text=" + encodeURIComponent(teks), "_blank");
+}
+var target = new Date("2026-12-28T08:00:00").getTime();
+setInterval(function(){
+  var now = new Date().getTime();
+  var jarak = target - now;
+  document.getElementById('d').innerText = Math.floor(jarak / (1000*60*60*24));
+  document.getElementById('h').innerText = Math.floor((jarak % (1000*60*60*24)) / (1000*60*60));
+  document.getElementById('m').innerText = Math.floor((jarak % (1000*60*60)) / (1000*60));
+  document.getElementById('s').innerText = Math.floor((jarak % (1000*60)) / 1000);
+}, 1000);
 </script>
 </body>
 </html>
