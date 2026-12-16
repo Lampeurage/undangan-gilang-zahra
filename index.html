@@ -307,5 +307,39 @@ for(let i=0;i<28;i++){
 const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('muncul')}),{threshold:.12});
 document.querySelectorAll('.section').forEach(s=>obs.observe(s));
 </script>
-</body>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const app = initializeApp({
+  apiKey: "AIzaSyBAx9KsXQKCtYE28QWhH7Hl07YUSxvFHHM",
+  authDomain: "undangan-gilang-zahra.firebaseapp.com",
+  projectId: "undangan-gilang-zahra",
+  storageBucket: "undangan-gilang-zahra.firebasestorage.app",
+  messagingSenderId: "1063382374647",
+  appId: "1:1063382374647:web:d834dcaf99daa98536dbf2"
+});
+const db = getFirestore(app);
+const form = document.querySelector('#rsvp form');
+const list = document.createElement('div');
+list.style.marginTop = '16px';
+form.after(list);
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+onSnapshot(query(collection(db,'ucapan'), orderBy('createdAt','desc')), snap => {
+  list.innerHTML = snap.docs.map(d => {
+    const u = d.data();
+    return `<div class="card" style="text-align:left;margin-bottom:10px"><b>${esc(u.nama||'')}</b> <small>• ${esc(u.hadir||'')}</small><p style="margin:6px 0 0">${esc(u.pesan||'')}</p></div>`;
+  }).join('') || '<p style="opacity:.65;font-size:13px">Belum ada ucapan, jadi yang pertama ya</p>';
+});
+form.addEventListener('submit', async () => {
+  try {
+    await addDoc(collection(db,'ucapan'), {
+      nama: document.getElementById('namaRSVP').value.trim(),
+      hadir: document.getElementById('hadirRSVP').value,
+      jumlah: document.getElementById('jumlahRSVP').value,
+      pesan: document.getElementById('pesanRSVP').value.trim(),
+      createdAt: serverTimestamp()
+    });
+  } catch(e) { console.error(e); }
+});
+</script> </body>
 </html>
