@@ -160,10 +160,26 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 <div class="rundown"><p>🕌 <b>08.00</b> Akad Nikah</p><p>🤝 <b>09.30</b> Resepsi & Ramah Tamah</p><p>📸 <b>11.00</b> Foto Bersama</p></div>
 <hr style="border:none;border-top:1px solid #eadfc8;margin:20px 0">
 <p>Jl. Arif Rahman Hakim, Desa Sindanglaut,<br>Blok Wage RT 003 RW 004,<br>Kec. Lemahabang, Kab. Cirebon</p>
-<p style="font-size:14px;margin-top:12px;line-height:1.7"><b>Patokan Paling Gampang:</b><br>Depan <b>Alun-Alun Desa Sindanglaut</b>, ada <b>gang masuk</b>, masuk gang lurus <b>100 meter</b>, <b>rumah tingkat di sebelah kanan</b>, itu rumahnya.</p>
-<img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://www.google.com/maps/dir/?api=1%26destination=-6.836400,108.620500" alt="QR lokasi" style="width:200px;margin:18px auto 5px;display:block;background:#fff;padding:8px;border-radius:14px">
-<p style="font-size:13px">Scan pake kamera HP, langsung kebuka Google Maps</p>
-<a class="btn kecil hijau" href="https://www.google.com/maps/dir/?api=1&destination=-6.836400,108.620500" target="_blank" rel="noopener">🚗 Petunjuk Jalan</a>
+<p style="font-size:14px;margin-top:12px;line-height:1.7"><b>Patokan Paling Gampang:</b><br>Di depan <b>Alun-Alun Desa Sindanglaut</b>, di samping <b>Toko Ningsih</b> ada sebuah <b>gang</b>. Masuk ke dalam gang sekitar <b>50 meter</b>, baru sampai di tempat acaranya.</p>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://www.google.com/maps/dir/?api=1%26destination=-6.835317,108.620603" alt="QR lokasi Toko Ningsih" style="width:200px;margin:18px auto 5px;display:block;background:#fff;padding:8px;border-radius:14px">
+<p style="font-size:13px">Scan pake kamera HP, langsung diarahkan ke Toko Ningsih, gangnya di samping toko itu</p>
+
+<div style="margin:20px 0;text-align:left;background:rgba(255,255,255,.05);border:1px solid #5a4520;border-radius:16px;padding:18px">
+  <h3 style="text-align:center;margin-bottom:14px">🗺️ Denah Petunjuk</h3>
+  <p style="line-height:2">
+    🏟️ <b>Alun-Alun Desa Sindanglaut</b><br>
+    ⬇️ Seberang alun-alun<br>
+    🏪 <b>Toko Ningsih</b><br>
+    ⬇️ Di samping toko ada gang<br>
+    🚶 Masuk gang lurus sekitar <b>50 meter</b><br>
+    💍 <b>Sampai di tempat acara Gilang & Zahra</b>
+  </p>
+</div>
+
+<iframe src="https://maps.google.com/maps?q=-6.835317,108.620603&z=18&output=embed" style="width:100%;height:320px;border:0;border-radius:16px;margin:10px 0" loading="lazy" allowfullscreen></iframe>
+<p style="font-size:13px">Pin di peta itu Toko Ningsih, gangnya persis di samping toko itu ya</p>
+
+<a class="btn kecil hijau" href="https://www.google.com/maps/dir/?api=1&destination=-6.835317,108.620603" target="_blank" rel="noopener">🚗 Petunjuk Jalan</a>
 </div><div class="divider">💍</div></div>
 
 <div class="section"><h2>Dresscode</h2><div class="card">
@@ -221,8 +237,7 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 </div>
 </div>
 <script>
-const jam=new Date().getHours();
-if(jam>=18||jam<5)document.body.classList.add('malam');
+document.body.classList.add('malam');
 setTimeout(()=>{const l=document.getElementById('loading');l.classList.add('hilang');setTimeout(()=>l.remove(),950);},2300);
 document.querySelectorAll('.section > h2').forEach(j=>{
   const kataKata=j.textContent.split(' ');j.textContent='';let urutan=0;
@@ -266,7 +281,7 @@ function simpanKalender(){
   const url='https://calendar.google.com/calendar/render?action=TEMPLATE'
     +'&text='+encodeURIComponent('Pernikahan Gilang & Zahra')
     +'&dates=20280312T010000Z/20280312T050000Z'
-    +'&details='+encodeURIComponent('Akad & Resepsi Gilang Anjari dan Zahra Nur Aprini. Patokan: Depan Alun-Alun Sindanglaut, gang masuk 100 meter, rumah tingkat sebelah kanan.')
+    +'&details='+encodeURIComponent('Akad & Resepsi Gilang Anjari dan Zahra Nur Aprini. Patokan: Di depan Alun-Alun Desa Sindanglaut, di samping Toko Ningsih ada sebuah gang. Masuk ke dalam gang sekitar 50 meter, baru sampai di tempat acaranya.')
     +'&location='+encodeURIComponent('Jl. Arif Rahman Hakim, Desa Sindanglaut, Lemahabang, Cirebon');
   window.open(url,'_blank');
 }
@@ -293,4 +308,4 @@ const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target
 document.querySelectorAll('.section').forEach(s=>obs.observe(s));
 </script>
 </body>
-  </html>
+</html>
