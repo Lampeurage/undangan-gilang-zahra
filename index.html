@@ -18,7 +18,8 @@
 html{scroll-behavior:smooth}
 body{background:#fdfaf6;color:#333;text-align:center;overflow:hidden;padding-bottom:70px;background-image:radial-gradient(circle at 1px 1px,rgba(201,162,75,.14) 1px,transparent 0);background-size:26px 26px;transition:background .8s,color .8s}
 body.terbuka{overflow-y:auto}
-body.malam{background-color:#1d1509;color:#f1e4c8;background-image:linear-gradient(rgba(29,21,9,.85),rgba(29,21,9,.93)),url('foto-bunga.jpg');background-size:cover;background-position:center 0;background-attachment:scroll;will-change:background-position}
+body.malam{background-color:#1d1509;color:#f1e4c8}
+body.malam:before{content:"";position:fixed;left:0;right:0;top:-90px;bottom:-90px;z-index:-1;background-image:linear-gradient(rgba(29,21,9,.85),rgba(29,21,9,.93)),url('foto-bunga.jpg');background-size:cover;background-position:center;transform:translate3d(0,var(--parallax,0px),0);will-change:transform}
 body.malam .card{background:rgba(43,33,19,.85);border-color:#5a4520;color:#f1e4c8}
 body.malam .ayat{background:rgba(43,33,19,.85);border-color:#5a4520}
 body.malam input,body.malam textarea,body.malam select{background:#2b2113;color:#f1e4c8;border-color:#5a4520}
@@ -388,34 +389,64 @@ for(let i=0;i<28;i++){
   d.style.animationDelay=(Math.random()*10)+'s';
   document.body.appendChild(d);
 }
-let terakhirJejak=0;
-function buatJejak(x,y){
-  const sekarang=Date.now();
-  if(sekarang-terakhirJejak<28)return;
-  terakhirJejak=sekarang;
-  const wadah=document.getElementById('jejakEmas');
-  for(let i=0;i<2;i++){
-    const titik=document.createElement('div');
-    const ukuran=3+Math.random()*6;
-    titik.style.cssText='position:absolute;left:'+(x+(Math.random()*22-11))+'px;top:'+(y+(Math.random()*22-11))+'px;width:'+ukuran+'px;height:'+ukuran+'px;border-radius:50%;background:radial-gradient(circle,#fff6cf,#d9b45c);box-shadow:0 0 12px rgba(230,200,122,.95);pointer-events:none';
-    wadah.appendChild(titik);
-    titik.animate([
-      {transform:'translate(0,0) scale(1)',opacity:.95},
-      {transform:'translate('+(Math.random()*36-18)+'px,'+(-28-Math.random()*42)+'px) scale(.2)',opacity:0}
-    ],{duration:750+Math.random()*550,easing:'ease-out'}).onfinish=()=>titik.remove();
-  }
+const wadahJejak=document.getElementById('jejakEmas');
+let posisiTerakhir=null;
+let antreJejak=[];
+let jejakJalan=false;
+function gambarTitik(x,y){
+  const titik=document.createElement('div');
+  const ukuran=2.5+Math.random()*5;
+  titik.style.cssText='position:absolute;left:'+(x-ukuran/2+(Math.random()*14-7))+'px;top:'+(y-ukuran/2+(Math.random()*14-7))+'px;width:'+ukuran+'px;height:'+ukuran+'px;border-radius:50%;background:radial-gradient(circle,#fff6cf,#d9b45c);box-shadow:0 0 12px rgba(230,200,122,.95);pointer-events:none;will-change:transform,opacity';
+  wadahJejak.appendChild(titik);
+  titik.animate([
+    {transform:'translate3d(0,0,0) scale(1)',opacity:.95},
+    {transform:'translate3d('+(Math.random()*30-15)+'px,'+(-24-Math.random()*38)+'px,0) scale(.18)',opacity:0}
+  ],{duration:900+Math.random()*650,easing:'cubic-bezier(.22,.8,.3,1)'}).onfinish=()=>titik.remove();
 }
-window.addEventListener('pointermove',e=>buatJejak(e.clientX,e.clientY),{passive:true});
-window.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)buatJejak(t.clientX,t.clientY);},{passive:true});
-let parallaxJalan=false;
-window.addEventListener('scroll',()=>{
-  if(parallaxJalan)return;
-  parallaxJalan=true;
-  requestAnimationFrame(()=>{
-    document.body.style.backgroundPosition='center '+(-window.scrollY*0.12)+'px';
-    parallaxJalan=false;
-  });
+function prosesJejak(){
+  jejakJalan=true;
+  const titikTitik=antreJejak;
+  antreJejak=[];
+  titikTitik.forEach(t=>gambarTitik(t.x,t.y));
+  jejakJalan=false;
+}
+function buatJejak(x,y){
+  if(!posisiTerakhir){
+    posisiTerakhir={x:x,y:y};
+    antreJejak.push({x:x,y:y});
+  }else{
+    const dx=x-posisiTerakhir.x;
+    const dy=y-posisiTerakhir.y;
+    const jarak=Math.hypot(dx,dy);
+    const langkah=Math.max(1,Math.min(14,Math.floor(jarak/9)));
+    for(let i=1;i<=langkah;i++){
+      antreJejak.push({x:posisiTerakhir.x+dx*i/langkah,y:posisiTerakhir.y+dy*i/langkah});
+    }
+    posisiTerakhir={x:x,y:y};
+  }
+  if(!jejakJalan)requestAnimationFrame(prosesJejak);
+}
+function resetJejak(){posisiTerakhir=null;}
+window.addEventListener('pointerdown',e=>{resetJejak();buatJejak(e.clientX,e.clientY);},{passive:true});
+window.addEventListener('pointermove',e=>{
+  const daftar=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  daftar.forEach(t=>buatJejak(t.clientX,t.clientY));
 },{passive:true});
+window.addEventListener('pointerup',resetJejak,{passive:true});
+window.addEventListener('pointercancel',resetJejak,{passive:true});
+window.addEventListener('touchstart',e=>{const t=e.touches[0];if(t){resetJejak();buatJejak(t.clientX,t.clientY);}},{passive:true});
+window.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)buatJejak(t.clientX,t.clientY);},{passive:true});
+window.addEventListener('touchend',resetJejak,{passive:true});
+let parallaxTarget=0;
+let parallaxSekarang=0;
+function animasiParallax(){
+  parallaxTarget=Math.max(-82,Math.min(82,-window.scrollY*0.035));
+  parallaxSekarang+=(parallaxTarget-parallaxSekarang)*0.065;
+  if(Math.abs(parallaxTarget-parallaxSekarang)<0.02)parallaxSekarang=parallaxTarget;
+  document.body.style.setProperty('--parallax',parallaxSekarang.toFixed(2)+'px');
+  requestAnimationFrame(animasiParallax);
+}
+requestAnimationFrame(animasiParallax);
 const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('muncul')}),{threshold:.12});
 document.querySelectorAll('.section').forEach(s=>obs.observe(s));
 </script>
