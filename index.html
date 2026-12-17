@@ -78,8 +78,13 @@ h2 .huruf{display:inline-block;opacity:0;transform:translateY(14px);transition:.
 body.malam .ring b{color:#f3d98b}
 .ring small{font-size:10px;letter-spacing:1px}
 .arch{width:170px;height:225px;object-fit:cover;border-radius:90px 90px 18px 18px;border:4px solid #e6c87a;outline:1px solid #c9a24b;outline-offset:6px;margin:6px auto 20px;display:block;background:#f3e8cf}
-.galeri{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.galeri img{width:100%;height:220px;object-fit:cover;border-radius:16px;cursor:pointer;transition:.4s;background:#f3e8cf}
+.galeri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.galeri img{width:100%;height:150px;object-fit:cover;border-radius:16px;cursor:pointer;transition:.4s;background:#f3e8cf}
+.timeline{text-align:left;border-left:2px solid #c9a24b;padding-left:20px;margin:10px 0 10px 8px;position:relative;z-index:2}
+.timeline p{line-height:1.8;font-size:14px}
+.timeline .waktu{letter-spacing:3px;font-size:11px;color:#c9a24b;margin-top:22px}
+.timeline .waktu:first-child{margin-top:0}
+.timeline h3{margin:4px 0 6px}
 input,textarea,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ddd;font-family:'Poppins',sans-serif;background:#fff;position:relative;z-index:2}
 #musikBtn{position:fixed;bottom:86px;right:20px;background:#c9a24b;color:#fff;border:none;width:50px;height:50px;border-radius:50%;font-size:20px;z-index:99;cursor:pointer;display:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:160;overflow:hidden}
@@ -100,7 +105,7 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 #menuBawah{position:fixed;left:12px;right:12px;bottom:12px;z-index:98;background:rgba(255,250,240,.94);backdrop-filter:blur(10px);border:1px solid #eadfc8;border-radius:20px;display:none;justify-content:space-around;padding:10px 4px;box-shadow:0 10px 30px rgba(120,90,30,.2)}
 #menuBawah a{text-decoration:none;color:#a67c2e;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
 #menuBawah span{font-size:19px}
-@media(max-width:480px){.cover-isi h1{font-size:42px}h2{font-size:30px}.ring{width:70px;height:70px}.ring svg{width:70px;height:70px}}
+@media(max-width:480px){.cover-isi h1{font-size:42px}h2{font-size:30px}.ring{width:70px;height:70px}.ring svg{width:70px;height:70px}.galeri img{height:118px}}
 </style>
 </head>
 <body>
@@ -110,7 +115,7 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 <audio id="lagu" loop preload="none"><source src="musik.mp3" type="audio/mpeg"></audio>
 <button id="musikBtn" onclick="toggleMusik()">⏸️</button>
 <nav id="menuBawah">
-<a href="#mempelai"><span>💑</span>Mempelai</a><a href="#acara"><span>📅</span>Acara</a><a href="#galeri"><span>📸</span>Galeri</a><a href="#amplop"><span>💌</span>Amplop</a><a href="#rsvp"><span>✅</span>RSVP</a>
+<a href="#mempelai"><span>💑</span>Mempelai</a><a href="#acara"><span>📅</span>Acara</a><a href="#story"><span>💛</span>Story</a><a href="#galeri"><span>📸</span>Galeri</a><a href="#rsvp"><span>✅</span>RSVP</a>
 </nav>
 <div id="cover">
 <div class="pintu kiri"></div><div class="pintu kanan"></div>
@@ -157,13 +162,13 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 
 <div class="section" id="acara"><h2>Save The Date</h2><div class="card">
 <h3>AKAD & RESEPSI</h3><p><b>Minggu, 12 Maret 2028</b></p><p><b>08.00 WIB - Selesai</b></p>
+<p style="margin-top:10px;color:#c9a24b"><b>🏠 Bertempat di Kediaman Mempelai Wanita</b></p>
 <div class="rundown"><p>🕌 <b>08.00</b> Akad Nikah</p><p>🤝 <b>09.30</b> Resepsi & Ramah Tamah</p><p>📸 <b>11.00</b> Foto Bersama</p></div>
 <hr style="border:none;border-top:1px solid #eadfc8;margin:20px 0">
 <p>Jl. Arif Rahman Hakim, Desa Sindanglaut,<br>Blok Wage RT 003 RW 004,<br>Kec. Lemahabang, Kab. Cirebon</p>
 <p style="font-size:14px;margin-top:12px;line-height:1.7"><b>Patokan Paling Gampang:</b><br>Di depan <b>Alun-Alun Desa Sindanglaut</b>, di samping <b>Toko Ningsih</b> ada sebuah <b>gang</b>. Masuk ke dalam gang sekitar <b>50 meter</b>, baru sampai di tempat acaranya.</p>
 <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://www.google.com/maps/dir/?api=1%26destination=-6.835317,108.620603" alt="QR lokasi Toko Ningsih" style="width:200px;margin:18px auto 5px;display:block;background:#fff;padding:8px;border-radius:14px">
 <p style="font-size:13px">Scan pake kamera HP, langsung diarahkan ke Toko Ningsih, gangnya di samping toko itu</p>
-
 <div style="margin:20px 0;text-align:left;background:rgba(255,255,255,.05);border:1px solid #5a4520;border-radius:16px;padding:18px">
   <h3 style="text-align:center;margin-bottom:14px">🗺️ Denah Petunjuk</h3>
   <p style="line-height:2">
@@ -175,10 +180,8 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
     💍 <b>Sampai di tempat acara Gilang & Zahra</b>
   </p>
 </div>
-
 <iframe src="https://maps.google.com/maps?q=-6.835317,108.620603&z=18&output=embed" style="width:100%;height:320px;border:0;border-radius:16px;margin:10px 0" loading="lazy" allowfullscreen></iframe>
 <p style="font-size:13px">Pin di peta itu Toko Ningsih, gangnya persis di samping toko itu ya</p>
-
 <a class="btn kecil hijau" href="https://www.google.com/maps/dir/?api=1&destination=-6.835317,108.620603" target="_blank" rel="noopener">🚗 Petunjuk Jalan</a>
 </div><div class="divider">💍</div></div>
 
@@ -188,32 +191,51 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 <p style="font-size:13px">Emas • Krem • Sage • Coklat Muda • Coklat</p>
 </div><div class="divider">💍</div></div>
 
+<div class="section" id="story"><h2>Love Story</h2>
+<p style="font-size:13px;opacity:.8">Setiap kisah punya awal, dan ini awal dari kisah kami 🤍</p>
+<div class="card"><div class="timeline">
+<p class="waktu">AWAL BERTEMU</p>
+<h3>Pertemuan Pertama</h3>
+<p>Di sinilah semuanya bermula. Sebuah pertemuan sederhana yang tidak pernah kami duga akan membawa kami sejauh ini.</p>
+<p class="waktu">MENJALIN KISAH</p>
+<h3>Semakin Dekat</h3>
+<p>Hari demi hari, obrolan sederhana berubah jadi rasa nyaman. Kami belajar saling memahami, saling mendukung, dan tumbuh bersama.</p>
+<p class="waktu">MENUJU HALAL</p>
+<h3>Lamaran</h3>
+<p>Dengan niat baik dan restu kedua keluarga, kami memutuskan melangkah ke jenjang yang lebih serius.</p>
+<p class="waktu">12 MARET 2028</p>
+<h3>Akad Nikah</h3>
+<p>Dan kini, dengan izin Allah, kami siap mengikat janji suci untuk selamanya. Mohon doa restu dari Bapak/Ibu/Saudara/i sekalian.</p>
+</div></div><div class="divider">💍</div></div>
+
 <div class="section" id="galeri"><h2>Galeri Kami</h2>
 <p style="font-size:13px;margin-bottom:12px">Klik foto buat lihat lebih besar</p>
 <div class="galeri">
-<img src="foto-cover.jpg" alt="Gilang dan Zahra" onclick="zoomFoto(this)">
-<img src="foto-gilang.jpg" alt="Gilang" onclick="zoomFoto(this)">
-<img src="foto-zahra.jpg" alt="Zahra" onclick="zoomFoto(this)">
-<img src="foto-cover.jpg" alt="Gilang dan Zahra" onclick="zoomFoto(this)">
+<img src="foto1.jpg" alt="Foto 1" loading="lazy" onclick="zoomFoto(this)">
+<img src="foto2.jpg" alt="Foto 2" loading="lazy" onclick="zoomFoto(this)">
+<img src="foto3.jpg" alt="Foto 3" loading="lazy" onclick="zoomFoto(this)">
+<img src="foto4.jpg" alt="Foto 4" loading="lazy" onclick="zoomFoto(this)">
+<img src="foto5.jpg" alt="Foto 5" loading="lazy" onclick="zoomFoto(this)">
+<img src="foto6.jpg" alt="Foto 6" loading="lazy" onclick="zoomFoto(this)">
+<img src="foto7.jpg" alt="Foto 7" loading="lazy" onclick="zoomFoto(this)">
+<img src="foto8.jpg" alt="Foto 8" loading="lazy" onclick="zoomFoto(this)">
+<img src="foto9.jpg" alt="Foto 9" loading="lazy" onclick="zoomFoto(this)">
 </div><div class="divider" style="margin-top:24px">💍</div></div>
 
 <div class="section" id="amplop"><h2>Amplop Digital</h2>
 <p style="line-height:1.8">Doa restu Bapak/Ibu/Saudara/i adalah hadiah terindah bagi kami. Namun apabila berkenan memberikan tanda kasih, kami sediakan dengan penuh terima kasih.</p>
-
 <div class="amplopWrap" onclick="document.getElementById('amplopGilang').classList.toggle('terbuka')">
 <div class="amplop" id="amplopGilang">
 <div class="sisi depan"><p style="font-size:46px">💌</p><h3 style="letter-spacing:2px">AMPLOP GILANG</h3><p style="font-size:13px;margin-top:8px">Klik buat membuka</p></div>
 <div class="sisi belakang"><p style="font-size:28px">💳</p><h3>BANK MANDIRI</h3><p style="font-size:21px"><b>1760002750279</b></p><p>An. Gilang Anjari</p>
 <button class="btn kecil" onclick="event.stopPropagation();salinRekening('1760002750279','Gilang Anjari')">📋 Salin Nomor Rekening</button></div>
 </div></div>
-
 <div class="amplopWrap" onclick="document.getElementById('amplopZahra').classList.toggle('terbuka')">
 <div class="amplop" id="amplopZahra">
 <div class="sisi depan"><p style="font-size:46px">💌</p><h3 style="letter-spacing:2px">AMPLOP ZAHRA</h3><p style="font-size:13px;margin-top:8px">Klik buat membuka</p></div>
 <div class="sisi belakang"><p style="font-size:28px">💳</p><h3>BANK MANDIRI</h3><p style="font-size:21px"><b>1340032614164</b></p><p>An. Zahra Nur Aprini</p>
 <button class="btn kecil" onclick="event.stopPropagation();salinRekening('1340032614164','Zahra Nur Aprini')">📋 Salin Nomor Rekening</button></div>
 </div></div>
-
 <p style="font-size:13px">Terima kasih banyak atas doa & tanda kasihnya 🤍</p>
 <div class="divider" style="margin-top:24px">💍</div></div>
 
@@ -233,6 +255,7 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 <p style="line-height:1.9">Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p>
 <p style="line-height:1.9;margin-top:12px">Atas kehadiran dan doa restunya, kami mengucapkan terima kasih.</p>
 <h2 style="margin-top:18px">Gilang & Zahra</h2><p>12 Maret 2028 • Sindanglaut, Cirebon</p>
+<p style="font-size:13px;margin-top:6px;opacity:.8">🏠 Bertempat di Kediaman Mempelai Wanita</p>
 <p style="font-size:13px;margin-top:14px;opacity:.65">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
 </div>
 </div>
@@ -281,8 +304,8 @@ function simpanKalender(){
   const url='https://calendar.google.com/calendar/render?action=TEMPLATE'
     +'&text='+encodeURIComponent('Pernikahan Gilang & Zahra')
     +'&dates=20280312T010000Z/20280312T050000Z'
-    +'&details='+encodeURIComponent('Akad & Resepsi Gilang Anjari dan Zahra Nur Aprini. Patokan: Di depan Alun-Alun Desa Sindanglaut, di samping Toko Ningsih ada sebuah gang. Masuk ke dalam gang sekitar 50 meter, baru sampai di tempat acaranya.')
-    +'&location='+encodeURIComponent('Jl. Arif Rahman Hakim, Desa Sindanglaut, Lemahabang, Cirebon');
+    +'&details='+encodeURIComponent('Akad & Resepsi Gilang Anjari dan Zahra Nur Aprini, bertempat di kediaman mempelai wanita. Patokan: Di depan Alun-Alun Desa Sindanglaut, di samping Toko Ningsih ada sebuah gang. Masuk ke dalam gang sekitar 50 meter, baru sampai di tempat acaranya.')
+    +'&location='+encodeURIComponent('Kediaman Mempelai Wanita, Jl. Arif Rahman Hakim, Desa Sindanglaut, Lemahabang, Cirebon');
   window.open(url,'_blank');
 }
 function kirimRSVP(e){e.preventDefault();
@@ -323,11 +346,11 @@ const form = document.querySelector('#rsvp form');
 const list = document.createElement('div');
 list.style.marginTop = '16px';
 form.after(list);
-const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = s => String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 onSnapshot(query(collection(db,'ucapan'), orderBy('createdAt','desc')), snap => {
   list.innerHTML = snap.docs.map(d => {
     const u = d.data();
-    return `<div class="card" style="text-align:left;margin-bottom:10px"><b>${esc(u.nama||'')}</b> <small>• ${esc(u.hadir||'')}</small><p style="margin:6px 0 0">${esc(u.pesan||'')}</p></div>`;
+    return `<div class="card" style="text-align:left;margin-bottom:10px"><b>${esc(u.nama)}</b> <small>• ${esc(u.hadir)}</small><p style="margin:6px 0 0">${esc(u.pesan)}</p></div>`;
   }).join('') || '<p style="opacity:.65;font-size:13px">Belum ada ucapan, jadi yang pertama ya</p>';
 });
 form.addEventListener('submit', async () => {
@@ -341,5 +364,6 @@ form.addEventListener('submit', async () => {
     });
   } catch(e) { console.error(e); }
 });
-</script> </body>
+</script>
+</body>
 </html>
