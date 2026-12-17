@@ -46,7 +46,7 @@ body.malam input,body.malam textarea,body.malam select{background:#2b2113;color:
 #cover.buka .pintu.kiri{transform:translateX(-100%)}
 #cover.buka .pintu.kanan{transform:translateX(100%)}
 #cover.buka .cover-isi{opacity:0;pointer-events:none}
-.cover-isi{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#ffffff;padding:34px 28px;transition:opacity .6s}
+.cover-isi{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#ffffff;padding:34px 28px;transition:opacity .6s;overflow-y:auto}
 .cover-isi:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(74,52,25,.42) 0%,rgba(74,52,25,.18) 55%,transparent 78%);pointer-events:none}
 .cover-isi>*{position:relative}
 .cover-isi h1{font-family:'Great Vibes',cursive;font-size:48px;line-height:1.45;font-weight:400;padding:6px 0;background:linear-gradient(100deg,#ffe9a8 30%,#ffffff 50%,#ffe9a8 70%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 10px rgba(58,40,16,.9));animation:zoom 2s ease,kilau 4.5s linear infinite}
@@ -140,10 +140,10 @@ input,textarea,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;bo
 .warna{display:flex;justify-content:center;gap:12px;margin:15px 0}
 .warna span{width:42px;height:42px;border-radius:50%;border:2px solid #eadfc8}
 .rundown{text-align:left;max-width:360px;margin:15px auto;line-height:2}
-#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:200;justify-content:center;align-items:center;padding:20px;flex-direction:column}
-#lightbox img{max-width:100%;max-height:82vh;border-radius:15px}
-#lightbox .navFoto{display:flex;gap:14px;align-items:center;margin-top:16px;color:#f3d98b}
-#lightbox .navFoto button{width:46px;height:46px;border-radius:50%;border:1px solid #c9a24b;background:rgba(201,162,75,.15);color:#f3d98b;font-size:20px;cursor:pointer}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:200;justify-content:center;align-items:center;padding:20px;cursor:pointer}
+#lightbox img{max-width:100%;max-height:86vh;border-radius:15px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#nomorFoto{position:absolute;top:22px;left:22px;color:rgba(243,217,139,.85);font-size:12px;letter-spacing:3px}
+#tutupFoto{position:absolute;top:14px;right:18px;background:none;border:none;color:rgba(255,255,255,.75);font-size:22px;cursor:pointer;padding:8px}
 #toast{position:fixed;left:16px;bottom:78px;z-index:120;background:rgba(43,33,19,.96);border:1px solid #c9a24b;color:#f1e4c8;border-radius:16px;padding:12px 16px;font-size:13px;max-width:78%;text-align:left;box-shadow:0 12px 30px rgba(0,0,0,.4);transform:translateY(24px);opacity:0;pointer-events:none;transition:.5s}
 #toast.muncul{transform:translateY(0);opacity:1}
 .debu{position:fixed;bottom:-10px;border-radius:50%;background:radial-gradient(circle,#f6dc8f,transparent 70%);pointer-events:none;z-index:90;animation:naik linear infinite;opacity:0}
@@ -174,13 +174,19 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 #menuBawah a{text-decoration:none;color:rgba(241,228,200,.55);font-size:10px;letter-spacing:2px;font-weight:600;padding-bottom:5px;border-bottom:1px solid transparent;transition:.35s}
 #menuBawah a.aktif{color:#f3d98b;border-bottom-color:#e6c87a;text-shadow:0 0 12px rgba(230,200,122,.55)}
 @media(max-width:480px){.cover-isi h1{font-size:40px}h2{font-size:30px}.ring{width:70px;height:70px}.ring svg{width:70px;height:70px}.galeri img{height:118px}#menuBawah a{font-size:9px;letter-spacing:1.4px}}
+@media(max-height:720px){
+.cover-isi{justify-content:flex-start;padding-top:18px;padding-bottom:18px}
+.cover-isi .monogram{width:56px!important;height:56px!important;min-width:56px;min-height:56px;flex:0 0 56px;font-size:22px;margin-top:0}
+.cover-isi h1{font-size:34px;line-height:1.35}
+.cover-isi p{margin:6px 0}
+}
 </style>
 </head>
 <body>
 <div id="loading"><svg viewBox="0 0 130 130"><circle cx="65" cy="65" r="60"/></svg><div class="gz">G Z</div><p>GILANG & ZAHRA</p></div>
 <div id="confetti"></div>
 <div id="jejakEmas"></div>
-<div id="lightbox"><img id="lightboxImg" alt="Foto galeri"><div class="navFoto"><button onclick="geserFoto(-1)">‹</button><span id="nomorFoto">1/9</span><button onclick="geserFoto(1)">›</button><button onclick="tutupFoto()">✕</button></div></div>
+<div id="lightbox"><span id="nomorFoto">1/9</span><button id="tutupFoto" onclick="tutupFoto()">✕</button><img id="lightboxImg" alt="Foto galeri"></div>
 <div id="toast"></div>
 <audio id="lagu" loop preload="none"><source src="musik.mp3" type="audio/mpeg"></audio>
 <button id="musikBtn" onclick="toggleMusik()"><span class="labelPiringan">GZ</span></button>
@@ -374,11 +380,14 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 </div>
 <div class="card">
 <h3>🔗 Generator Link Tamu</h3>
-<p style="font-size:13px;line-height:1.7;margin:8px 0">Ketik nama tamu, link undangan personalnya langsung jadi.</p>
+<p style="font-size:13px;line-height:1.7;margin:8px 0">Ketik nama tamu, link undangan personalnya langsung jadi. Link RSVP langsung loncat ke form konfirmasi, buat ngingetin tamu yang belum ngisi.</p>
 <input id="namaTamuGen" placeholder="Contoh: Bapak Budi Santoso" oninput="buatLinkTamu()">
 <div id="hasilLink"></div>
 <button class="btn kecil" onclick="salinLinkTamu()">📋 Salin Link</button>
 <button class="btn kecil hijau" onclick="kirimLinkWA()">💬 Kirim via WhatsApp</button>
+<br>
+<button class="btn kecil" onclick="salinLinkRSVP()">📋 Salin Link RSVP</button>
+<button class="btn kecil hijau" onclick="kirimLinkRSVPWA()">💬 Kirim Link RSVP via WhatsApp</button>
 </div>
 <div class="divider">💍</div></div>
 
@@ -431,7 +440,11 @@ function bukaUndangan(){
   document.getElementById('menuBawah').style.display='flex';
   mainMusikFade();confettiEmas();suaraSparkle();
   setTimeout(()=>document.getElementById('cover').remove(),1500);
-  setTimeout(mulaiAuto,2200);
+  if(location.hash){
+    setTimeout(()=>{const tujuan=document.querySelector(location.hash);if(tujuan)tujuan.scrollIntoView({behavior:'smooth'});},1600);
+  }else{
+    setTimeout(mulaiAuto,2200);
+  }
 }
 function toggleMusik(){
   if(lagu.paused){mainMusikFade();musikBtn.classList.remove('berhenti');}
@@ -455,6 +468,23 @@ function kirimLinkWA(){
   const nama=document.getElementById('namaTamuGen').value.trim();
   if(!buatLinkTamu()){alert('Ketik nama tamunya dulu ya');return;}
   const teks='Assalamu\'alaikum Warahmatullahi Wabarakatuh\n\nKepada Yth.\nBapak/Ibu/Saudara/i\n*'+nama+'*\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.\n\n*Gilang Anjari & Zahra Nur Aprini*\nMinggu, 12 Maret 2028\n\nBerikut link undangan kami:\n'+linkTamu+'\n\nMerupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\nWassalamu\'alaikum Warahmatullahi Wabarakatuh';
+  window.open('https://wa.me/?text='+encodeURIComponent(teks),'_blank');
+}
+function buatLinkRSVP(){
+  const nama=document.getElementById('namaTamuGen').value.trim();
+  if(!nama)return '';
+  return location.origin+location.pathname+'?to='+encodeURIComponent(nama).replace(/%20/g,'+')+'#rsvp';
+}
+function salinLinkRSVP(){
+  const link=buatLinkRSVP();
+  if(!link){alert('Ketik nama tamunya dulu ya');return;}
+  navigator.clipboard.writeText(link).then(()=>alert('Link RSVP tersalin!'));
+}
+function kirimLinkRSVPWA(){
+  const nama=document.getElementById('namaTamuGen').value.trim();
+  const link=buatLinkRSVP();
+  if(!link){alert('Ketik nama tamunya dulu ya');return;}
+  const teks='Assalamu\'alaikum '+nama+' 🙏\n\nMohon konfirmasi kehadirannya di pernikahan kami ya, tinggal klik link ini, langsung ke bagian RSVP:\n'+link+'\n\nTerima kasih banyak 🤍\nGilang & Zahra';
   window.open('https://wa.me/?text='+encodeURIComponent(teks),'_blank');
 }
 document.querySelectorAll('.card.tilt').forEach(kartu=>{
@@ -483,6 +513,8 @@ function zoomFoto(el){berhentiAuto();fotoAktif=semuaFoto.indexOf(el);tampilFoto(
 function tampilFoto(){lightboxImg.src=semuaFoto[fotoAktif].src;document.getElementById('nomorFoto').innerText=(fotoAktif+1)+'/'+semuaFoto.length;}
 function geserFoto(arah){fotoAktif=(fotoAktif+arah+semuaFoto.length)%semuaFoto.length;tampilFoto();}
 function tutupFoto(){lightbox.style.display='none';}
+lightboxImg.addEventListener('click',()=>geserFoto(1));
+lightbox.addEventListener('click',e=>{if(e.target===lightbox)tutupFoto();});
 let sentuhX=null;
 lightbox.addEventListener('touchstart',e=>sentuhX=e.touches[0].clientX,{passive:true});
 lightbox.addEventListener('touchend',e=>{
@@ -857,4 +889,4 @@ if(namaCheckin){
 }
 </script>
 </body>
-                                                                     </html>
+</html>
