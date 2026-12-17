@@ -32,10 +32,10 @@ body.malam #menuBawah{background:rgba(29,21,9,.94);border-color:#5a4520}
 #loading p{color:#cbb27a;letter-spacing:4px;font-size:11px;margin-top:58px;opacity:0;animation:munculHalus 1s ease 1.1s forwards}
 @keyframes munculHalus{to{opacity:1}}
 #cover{position:fixed;inset:0;z-index:150;display:flex;background:#2b2113}
-.pintu{flex:1;background-color:#2b2113;background-image:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.35)),url('foto-cover.jpg');background-position:center;background-size:105%;transition:transform 1.4s ease;animation:kenburns 22s ease-in-out infinite alternate}
+.pintu{flex:1;background-color:#2b2113;background-image:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.35)),url('foto-cover.jpg');background-position:center;background-size:200% 100%;background-repeat:no-repeat;transition:transform 1.4s ease;animation:kenburns 22s ease-in-out infinite alternate}
 .pintu.kiri{background-position:left center;border-right:1px solid rgba(255,215,130,.5)}
 .pintu.kanan{background-position:right center}
-@keyframes kenburns{from{background-size:105%}to{background-size:122%}}
+@keyframes kenburns{from{background-size:200% 100%}to{background-size:220% 110%}}
 #cover.buka .pintu.kiri{transform:translateX(-100%)}
 #cover.buka .pintu.kanan{transform:translateX(100%)}
 #cover.buka .cover-isi{opacity:0;pointer-events:none}
@@ -367,4 +367,4 @@ form.addEventListener('submit', async () => {
 });
 </script>
 </body>
-</html>
+                                                                                    </html>
