@@ -23,14 +23,13 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
 html{scroll-behavior:auto}
-body{background:#fdfaf6;color:#333;text-align:center;overflow:hidden;padding-bottom:70px;background-image:radial-gradient(circle at 1px 1px,rgba(201,162,75,.14) 1px,transparent 0);background-size:26px 26px;transition:background .8s,color .8s}
+body{background:#fdfaf6;color:#333;text-align:center;overflow:hidden;padding-bottom:64px;background-image:radial-gradient(circle at 1px 1px,rgba(201,162,75,.14) 1px,transparent 0);background-size:26px 26px;transition:background .8s,color .8s}
 body.terbuka{overflow-y:auto}
 body.malam{background-color:#1d1509;color:#f1e4c8}
 body.malam:before{content:"";position:fixed;left:0;right:0;top:-90px;bottom:-90px;z-index:-1;background-image:linear-gradient(rgba(29,21,9,.85),rgba(29,21,9,.93)),url('foto-bunga.jpg');background-size:cover;background-position:center;transform:translate3d(0,var(--parallax,0px),0);will-change:transform}
 body.malam .card{background:rgba(43,33,19,.85);border-color:#5a4520;color:#f1e4c8}
 body.malam .ayat{background:rgba(43,33,19,.85);border-color:#5a4520}
 body.malam input,body.malam textarea,body.malam select{background:#2b2113;color:#f1e4c8;border-color:#5a4520}
-body.malam #menuBawah{background:rgba(29,21,9,.94);border-color:#5a4520}
 #loading{position:fixed;inset:0;background:#1d1509;z-index:300;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity .9s}
 #loading.hilang{opacity:0;pointer-events:none}
 #loading svg{width:130px;height:130px}
@@ -73,6 +72,31 @@ body.malam .monogram.gelap{background:#2b2113;color:#f3d98b}
 .card.tilt .kilauTilt{position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,243,196,.38),transparent 45%);opacity:0;transition:opacity .3s}
 .card.tilt.aktif .kilauTilt{opacity:1}
 .card.tilt .arch{transform:translateZ(28px)}
+#toggleUcapan{margin-top:20px;background:none;border:1px solid rgba(201,162,75,.55);color:#f3d98b;border-radius:30px;padding:11px 22px;font-size:13px;letter-spacing:1px;cursor:pointer;font-family:'Poppins',sans-serif;position:relative;z-index:2;transition:.3s}
+#toggleUcapan:active{background:rgba(201,162,75,.18)}
+#wadahUcapan{display:none;margin-top:16px;text-align:left}
+#wadahUcapan.terbuka{display:block;animation:ucapanTurun .55s ease both}
+@keyframes ucapanTurun{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+.ucapanCard{text-align:left;padding:18px;margin-bottom:12px}
+.ucapanCard:before,.ucapanCard:after{display:none}
+.ucapanAtas{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative;z-index:2}
+.badgeHadir{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
+.badgeHadir.hadir{background:rgba(46,160,90,.22);color:#7fe0a8;border:1px solid rgba(46,160,90,.55)}
+.badgeHadir.ragu{background:rgba(230,180,60,.20);color:#f3d98b;border:1px solid rgba(230,180,60,.55)}
+.badgeHadir.berhalangan{background:rgba(220,90,90,.18);color:#ffb3a7;border:1px solid rgba(220,90,90,.5)}
+.waktuUcapan{font-size:11px;opacity:.65;margin-top:4px;position:relative;z-index:2}
+.isiUcapan{margin-top:10px;line-height:1.7;font-size:14px;position:relative;z-index:2}
+.aksiUcapan{display:flex;gap:18px;margin-top:14px;position:relative;z-index:2}
+.aksiUcapan button{background:none;border:none;color:#f1e4c8;font-size:13px;cursor:pointer;padding:4px 2px;font-family:'Poppins',sans-serif}
+.tombolLike .hati{font-size:17px;color:#e6c87a}
+.tombolLike.disukai .hati{color:#ff5c7a}
+.daftarBalasan{margin:14px 0 0 14px;border-left:2px solid rgba(201,162,75,.45);padding-left:14px;position:relative;z-index:2}
+.balasanItem{margin-bottom:12px}
+.balasanItem b{font-size:13px}
+.balasanItem p{font-size:13px;line-height:1.65;margin-top:2px}
+.formBalas{display:none;margin-top:14px;position:relative;z-index:2}
+.formBalas.terbuka{display:block}
+.formBalas input,.formBalas textarea{font-size:13px;padding:10px}
 .ayat{background:#fff8e7;border:1px solid #eadfc8;border-radius:22px;padding:32px 22px;position:relative;overflow:hidden}
 .ayat:before,.ayat:after{content:"❀";position:absolute;font-size:54px;color:rgba(201,162,75,.25)}
 .ayat:before{top:6px;left:12px}.ayat:after{bottom:2px;right:12px;transform:rotate(180deg)}
@@ -107,11 +131,10 @@ body.malam .ring b{color:#f3d98b}
 .timeline .waktu:first-child{margin-top:0}
 .timeline h3{margin:4px 0 6px}
 input,textarea,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ddd;font-family:'Poppins',sans-serif;background:#fff;position:relative;z-index:2}
-#musikBtn{position:fixed;bottom:86px;right:20px;width:54px;height:54px;border-radius:50%;border:2px solid #e6c87a;cursor:pointer;display:none;z-index:99;padding:0;background:repeating-radial-gradient(circle,#151515 0 2px,#262626 2px 4px);box-shadow:0 0 0 4px rgba(201,162,75,.22),0 10px 24px rgba(0,0,0,.45),0 0 18px rgba(230,200,122,.35);animation:putarPiringan 3.2s linear infinite}
+#musikBtn{position:fixed;bottom:78px;right:20px;width:54px;height:54px;border-radius:50%;border:2px solid #e6c87a;cursor:pointer;display:none;z-index:99;padding:0;background:repeating-radial-gradient(circle,#151515 0 2px,#262626 2px 4px);box-shadow:0 0 0 4px rgba(201,162,75,.22),0 10px 24px rgba(0,0,0,.45),0 0 18px rgba(230,200,122,.35);animation:putarPiringan 3.2s linear infinite}
 #musikBtn.berhenti{animation-play-state:paused;filter:grayscale(.7);opacity:.75}
 .labelPiringan{width:24px;height:24px;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fff3c4,#c9a24b 70%);color:#3a2810;font-family:'Great Vibes',cursive;font-size:12px;box-shadow:inset 0 0 0 2px rgba(255,248,231,.65)}
 @keyframes putarPiringan{to{transform:rotate(360deg)}}
-#installBtn{position:fixed;bottom:86px;left:20px;z-index:99;display:none;border:1px solid #e6c87a;background:rgba(43,33,19,.94);color:#f3d98b;border-radius:30px;padding:11px 16px;font-size:13px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.4)}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:160;overflow:hidden}
 #jejakEmas{position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden}
 .warna{display:flex;justify-content:center;gap:12px;margin:15px 0}
@@ -121,7 +144,7 @@ input,textarea,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;bo
 #lightbox img{max-width:100%;max-height:82vh;border-radius:15px}
 #lightbox .navFoto{display:flex;gap:14px;align-items:center;margin-top:16px;color:#f3d98b}
 #lightbox .navFoto button{width:46px;height:46px;border-radius:50%;border:1px solid #c9a24b;background:rgba(201,162,75,.15);color:#f3d98b;font-size:20px;cursor:pointer}
-#toast{position:fixed;left:16px;bottom:146px;z-index:120;background:rgba(43,33,19,.96);border:1px solid #c9a24b;color:#f1e4c8;border-radius:16px;padding:12px 16px;font-size:13px;max-width:78%;text-align:left;box-shadow:0 12px 30px rgba(0,0,0,.4);transform:translateY(24px);opacity:0;pointer-events:none;transition:.5s}
+#toast{position:fixed;left:16px;bottom:78px;z-index:120;background:rgba(43,33,19,.96);border:1px solid #c9a24b;color:#f1e4c8;border-radius:16px;padding:12px 16px;font-size:13px;max-width:78%;text-align:left;box-shadow:0 12px 30px rgba(0,0,0,.4);transform:translateY(24px);opacity:0;pointer-events:none;transition:.5s}
 #toast.muncul{transform:translateY(0);opacity:1}
 .debu{position:fixed;bottom:-10px;border-radius:50%;background:radial-gradient(circle,#f6dc8f,transparent 70%);pointer-events:none;z-index:90;animation:naik linear infinite;opacity:0}
 @keyframes naik{0%{transform:translateY(0);opacity:0}15%{opacity:.85}85%{opacity:.5}100%{transform:translateY(-105vh) translateX(30px);opacity:0}}
@@ -147,10 +170,10 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 .statGrid div{border:1px solid #5a4520;border-radius:16px;padding:16px 8px}
 .statGrid b{font-size:28px;color:#e6c87a;display:block}
 #hasilLink{word-break:break-all;font-size:12px;line-height:1.7;background:rgba(255,255,255,.05);border:1px dashed #c9a24b;border-radius:14px;padding:12px;margin-top:10px;display:none}
-#menuBawah{position:fixed;left:12px;right:12px;bottom:12px;z-index:98;background:rgba(255,250,240,.94);backdrop-filter:blur(10px);border:1px solid #eadfc8;border-radius:20px;display:none;justify-content:space-around;padding:10px 4px;box-shadow:0 10px 30px rgba(120,90,30,.2)}
-#menuBawah a{text-decoration:none;color:#a67c2e;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
-#menuBawah span{font-size:19px}
-@media(max-width:480px){.cover-isi h1{font-size:40px}h2{font-size:30px}.ring{width:70px;height:70px}.ring svg{width:70px;height:70px}.galeri img{height:118px}}
+#menuBawah{position:fixed;left:14px;right:14px;bottom:12px;z-index:98;background:rgba(29,21,9,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(201,162,75,.35);border-radius:18px;display:none;justify-content:space-around;padding:13px 6px 11px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+#menuBawah a{text-decoration:none;color:rgba(241,228,200,.55);font-size:10px;letter-spacing:2px;font-weight:600;padding-bottom:5px;border-bottom:1px solid transparent;transition:.35s}
+#menuBawah a.aktif{color:#f3d98b;border-bottom-color:#e6c87a;text-shadow:0 0 12px rgba(230,200,122,.55)}
+@media(max-width:480px){.cover-isi h1{font-size:40px}h2{font-size:30px}.ring{width:70px;height:70px}.ring svg{width:70px;height:70px}.galeri img{height:118px}#menuBawah a{font-size:9px;letter-spacing:1.4px}}
 </style>
 </head>
 <body>
@@ -161,9 +184,8 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 <div id="toast"></div>
 <audio id="lagu" loop preload="none"><source src="musik.mp3" type="audio/mpeg"></audio>
 <button id="musikBtn" onclick="toggleMusik()"><span class="labelPiringan">GZ</span></button>
-<button id="installBtn" onclick="installUndangan()">📲 Install Undangan</button>
 <nav id="menuBawah">
-<a href="#mempelai"><span>💑</span>Mempelai</a><a href="#acara"><span>📅</span>Acara</a><a href="#story"><span>💛</span>Story</a><a href="#galeri"><span>📸</span>Galeri</a><a href="#rsvp"><span>✅</span>RSVP</a>
+<a href="#mempelai">MEMPELAI</a><a href="#acara">ACARA</a><a href="#story">STORY</a><a href="#galeri">GALERI</a><a href="#rsvp">RSVP</a>
 </nav>
 <div id="cover">
 <div class="pintu kiri"></div><div class="pintu kanan"></div>
@@ -322,6 +344,9 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 <img id="qrPassImg" alt="QR check-in tamu">
 <p id="qrPassNama" style="margin-top:10px"><b></b></p>
 </div>
+<br>
+<button type="button" id="toggleUcapan">Lihat Ucapan ⌄</button>
+<div id="wadahUcapan"></div>
 </div></div>
 
 <div class="section" id="bingkai"><h2>Bingkai Story</h2>
@@ -449,20 +474,6 @@ document.querySelectorAll('.card.tilt').forEach(kartu=>{
   kartu.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)gerak(t.clientX,t.clientY);},{passive:true});
   kartu.addEventListener('touchend',reset,{passive:true});
 });
-let promptInstall=null;
-window.addEventListener('beforeinstallprompt',e=>{
-  e.preventDefault();
-  promptInstall=e;
-  if(document.body.classList.contains('terbuka'))document.getElementById('installBtn').style.display='block';
-});
-async function installUndangan(){
-  if(!promptInstall){alert('Di browser ini, pakai menu titik tiga lalu pilih Install / Tambahkan ke layar utama ya');return;}
-  promptInstall.prompt();
-  await promptInstall.userChoice;
-  promptInstall=null;
-  document.getElementById('installBtn').style.display='none';
-}
-window.addEventListener('appinstalled',()=>{document.getElementById('installBtn').style.display='none';});
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
@@ -483,7 +494,6 @@ lightbox.addEventListener('touchend',e=>{
 let autoJalan=false,autoFrame=null;
 function mulaiAuto(){
   if(autoJalan)return;autoJalan=true;
-  if(promptInstall)document.getElementById('installBtn').style.display='block';
   const langkah=()=>{
     if(!autoJalan)return;
     window.scrollBy(0,0.65);
@@ -651,10 +661,22 @@ function animasiParallax(){
 requestAnimationFrame(animasiParallax);
 const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('muncul')}),{threshold:.12});
 document.querySelectorAll('.section').forEach(s=>obs.observe(s));
+const menuLinks=[...document.querySelectorAll('#menuBawah a')];
+const obsMenu=new IntersectionObserver(e=>{
+  e.forEach(x=>{
+    if(x.isIntersecting){
+      menuLinks.forEach(a=>a.classList.toggle('aktif',a.getAttribute('href')==='#'+x.target.id));
+    }
+  });
+},{rootMargin:'-35% 0px -55% 0px'});
+['mempelai','acara','story','galeri','rsvp'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)obsMenu.observe(el);
+});
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, doc, updateDoc, increment, arrayUnion } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const app = initializeApp({
   apiKey: "AIzaSyBAx9KsXQKCtYE28QWhH7Hl07YUSxvFHHM",
   authDomain: "undangan-gilang-zahra.firebaseapp.com",
@@ -665,12 +687,103 @@ const app = initializeApp({
 });
 const db = getFirestore(app);
 const form = document.querySelector('#rsvp form');
-const list = document.createElement('div');
-list.style.marginTop = '16px';
-form.after(list);
+const list = document.getElementById('wadahUcapan');
+const tombolToggle = document.getElementById('toggleUcapan');
+let ucapanTerbuka=false;
+let jumlahUcapan=0;
+function perbaruiTombolUcapan(){
+  tombolToggle.innerText=ucapanTerbuka
+    ? 'Sembunyikan Ucapan ⌃'
+    : 'Lihat '+jumlahUcapan+' Ucapan ⌄';
+}
+function bukaUcapan(){
+  ucapanTerbuka=true;
+  list.classList.add('terbuka');
+  perbaruiTombolUcapan();
+}
+tombolToggle.addEventListener('click',()=>{
+  ucapanTerbuka=!ucapanTerbuka;
+  list.classList.toggle('terbuka',ucapanTerbuka);
+  perbaruiTombolUcapan();
+});
 const esc = s => String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function waktuRelatif(t){
+  const detik=(Date.now()-t)/1000;
+  if(detik<60)return 'baru saja';
+  if(detik<3600)return Math.floor(detik/60)+' menit yang lalu';
+  if(detik<86400)return Math.floor(detik/3600)+' jam yang lalu';
+  if(detik<604800)return Math.floor(detik/86400)+' hari yang lalu';
+  if(detik<2592000)return Math.floor(detik/604800)+' minggu yang lalu';
+  return Math.floor(detik/2592000)+' bulan yang lalu';
+}
+function formatWaktu(ts){
+  if(!ts||!ts.toDate)return 'baru saja';
+  const t=ts.toDate();
+  const tanggal=t.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  const jam=t.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace(':','.');
+  return tanggal+', '+jam+' ('+waktuRelatif(t.getTime())+')';
+}
+function kelasBadge(hadir){
+  if(hadir==='Hadir')return 'hadir';
+  if(hadir==='Berhalangan')return 'berhalangan';
+  return 'ragu';
+}
+let balasTerbukaId=null;
+let draftBalas={nama:'',pesan:''};
+list.addEventListener('input',e=>{
+  if(e.target.classList.contains('namaBalas'))draftBalas.nama=e.target.value;
+  if(e.target.classList.contains('pesanBalas'))draftBalas.pesan=e.target.value;
+});
+list.addEventListener('click',async e=>{
+  const tombolLike=e.target.closest('.tombolLike');
+  const tombolBalas=e.target.closest('.tombolBalas');
+  const tombolKirim=e.target.closest('.kirimBalas');
+  try{
+    if(tombolLike){
+      const id=tombolLike.dataset.id;
+      const kunci='like_'+id;
+      const sudah=localStorage.getItem(kunci)==='1';
+      if(sudah)localStorage.removeItem(kunci);else localStorage.setItem(kunci,'1');
+      try{
+        await updateDoc(doc(db,'ucapan',id),{like:increment(sudah?-1:1)});
+      }catch(err){
+        if(sudah)localStorage.setItem(kunci,'1');else localStorage.removeItem(kunci);
+        throw err;
+      }
+    }
+    if(tombolBalas){
+      const id=tombolBalas.dataset.id;
+      balasTerbukaId=balasTerbukaId===id?null:id;
+      draftBalas={nama:document.getElementById('namaRSVP').value.trim(),pesan:''};
+      document.querySelectorAll('.formBalas').forEach(f=>{
+        f.classList.toggle('terbuka',f.dataset.id===balasTerbukaId);
+        if(f.dataset.id===balasTerbukaId){
+          f.querySelector('.namaBalas').value=draftBalas.nama;
+          f.querySelector('.pesanBalas').focus();
+        }
+      });
+    }
+    if(tombolKirim){
+      const id=tombolKirim.dataset.id;
+      const kotak=tombolKirim.closest('.formBalas');
+      const nama=kotak.querySelector('.namaBalas').value.trim();
+      const pesan=kotak.querySelector('.pesanBalas').value.trim();
+      if(!nama||!pesan){alert('Nama sama balasannya isi dulu ya');return;}
+      await updateDoc(doc(db,'ucapan',id),{
+        balasan:arrayUnion({nama:nama,pesan:pesan,waktu:Date.now()})
+      });
+      balasTerbukaId=null;
+      draftBalas={nama:'',pesan:''};
+    }
+  }catch(err){
+    console.error(err);
+    alert('Gagal bre, kemungkinan Rules Firebase belum ngizinin update');
+  }
+});
 let muatanPertama=true;
 onSnapshot(query(collection(db,'ucapan'), orderBy('createdAt','desc')), snap => {
+  jumlahUcapan=snap.size;
+  perbaruiTombolUcapan();
   if(!muatanPertama){
     snap.docChanges().forEach(perubahan=>{
       if(perubahan.type==='added'){
@@ -694,20 +807,41 @@ onSnapshot(query(collection(db,'ucapan'), orderBy('createdAt','desc')), snap => 
   set('statTotal',snap.size);set('statHadir',hadir);set('statBerhalangan',berhalangan);set('statRagu',ragu);set('statOrang',orang);
   list.innerHTML = snap.docs.map(d => {
     const u = d.data();
-    return `<div class="card" style="text-align:left;margin-bottom:10px"><b>${esc(u.nama)}</b> <small>• ${esc(u.hadir)}</small><p style="margin:6px 0 0">${esc(u.pesan)}</p></div>`;
-  }).join('') || '<p style="opacity:.65;font-size:13px">Belum ada ucapan, jadi yang pertama ya</p>';
+    const disukai=localStorage.getItem('like_'+d.id)==='1';
+    const balasan=(u.balasan||[]).map(b=>
+      `<div class="balasanItem"><b>${esc(b.nama)}</b> <small style="opacity:.6">• ${b.waktu?waktuRelatif(b.waktu):''}</small><p>${esc(b.pesan)}</p></div>`
+    ).join('');
+    return `<div class="card ucapanCard">
+      <div class="ucapanAtas"><b>${esc(u.nama)}</b><span class="badgeHadir ${kelasBadge(u.hadir)}">${esc(u.hadir)}</span></div>
+      <p class="waktuUcapan">🕐 ${formatWaktu(u.createdAt)}</p>
+      <p class="isiUcapan">${esc(u.pesan)}</p>
+      <div class="aksiUcapan">
+        <button type="button" class="tombolLike ${disukai?'disukai':''}" data-id="${d.id}"><span class="hati">${disukai?'♥':'♡'}</span> ${Number(u.like)||0}</button>
+        <button type="button" class="tombolBalas" data-id="${d.id}">↩ Balas${(u.balasan&&u.balasan.length)?' ('+u.balasan.length+')':''}</button>
+      </div>
+      ${balasan?'<div class="daftarBalasan">'+balasan+'</div>':''}
+      <div class="formBalas ${balasTerbukaId===d.id?'terbuka':''}" data-id="${d.id}">
+        <input class="namaBalas" placeholder="Nama kamu" value="${balasTerbukaId===d.id?esc(draftBalas.nama):''}">
+        <textarea class="pesanBalas" placeholder="Tulis balasan...">${balasTerbukaId===d.id?esc(draftBalas.pesan):''}</textarea>
+        <button type="button" class="btn kecil kirimBalas" data-id="${d.id}">Kirim Balasan</button>
+      </div>
+    </div>`;
+  }).join('') || '<p style="opacity:.65;font-size:13px;text-align:center">Belum ada ucapan, jadi yang pertama ya</p>';
 });
 onSnapshot(collection(db,'checkin'), snap => {
   const el=document.getElementById('statCheckin');
   if(el)el.innerText=snap.size;
 });
 form.addEventListener('submit', async () => {
+  bukaUcapan();
   try {
     await addDoc(collection(db,'ucapan'), {
       nama: document.getElementById('namaRSVP').value.trim(),
       hadir: document.getElementById('hadirRSVP').value,
       jumlah: document.getElementById('jumlahRSVP').value,
       pesan: document.getElementById('pesanRSVP').value.trim(),
+      like: 0,
+      balasan: [],
       createdAt: serverTimestamp()
     });
   } catch(e) { console.error(e); }
@@ -723,4 +857,4 @@ if(namaCheckin){
 }
 </script>
 </body>
-</html>
+                                                                     </html>
