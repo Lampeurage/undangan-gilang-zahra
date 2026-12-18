@@ -26,7 +26,7 @@ body.malam input,body.malam textarea,body.malam select{background:#2b2113;color:
 .cover-isi{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#ffffff;padding:34px 28px;transition:opacity .6s;overflow-y:auto}
 .cover-isi:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(74,52,25,.42) 0%,rgba(74,52,25,.18) 55%,transparent 78%);pointer-events:none}
 .cover-isi>*{position:relative}
-.cover-isi h1{font-family:'Great Vibes',cursive;font-size:48px;line-height:1.45;font-weight:400;padding:6px 0;background:linear-gradient(100deg,#ffe9a8 30%,#ffffff 50%,#ffe9a8 70%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 10px rgba(58,40,16,.9));animation:zoom 2s ease,kilau 4.5s linear infinite}
+.cover-isi h1{font-family:'Great Vibes',cursive;font-size:52px;line-height:1.4;font-weight:400;padding:10px 14px;color:#fff8e7;background:rgba(58,40,16,.45);border-radius:18px;-webkit-text-fill-color:#fff8e7;text-shadow:0 2px 0 #5a3a10,0 4px 14px rgba(0,0,0,.85),0 0 22px rgba(255,233,168,.65);box-shadow:0 0 0 1px rgba(255,233,168,.35);animation:zoom 2s ease}
 .cover-isi p{letter-spacing:3px;margin:10px 0;color:#ffffff;text-shadow:0 2px 12px rgba(58,40,16,.95),0 1px 4px rgba(58,40,16,1)}
 .cover-isi h3{color:#ffffff;text-shadow:0 2px 12px rgba(58,40,16,1)!important}
 @keyframes zoom{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
