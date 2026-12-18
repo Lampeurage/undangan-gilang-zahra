@@ -186,10 +186,10 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 <div id="loading"><svg viewBox="0 0 130 130"><circle cx="65" cy="65" r="60"/></svg><div class="gz">G Z</div><p>GILANG & ZAHRA</p></div>
 <div id="confetti"></div>
 <div id="jejakEmas"></div>
-<div id="lightbox"><span id="nomorFoto">1/9</span><button id="tutupFoto" onclick="tutupFoto()">✕</button><img id="lightboxImg" alt="Foto galeri"></div>
+<div id="lightbox"><span id="nomorFoto">1/9</span><button id="tutupFoto" type="button" onclick="tutupFoto()">✕</button><img id="lightboxImg" alt="Foto galeri"></div>
 <div id="toast"></div>
 <audio id="lagu" loop preload="none"><source src="musik.mp3" type="audio/mpeg"></audio>
-<button id="musikBtn" onclick="toggleMusik()"><span class="labelPiringan">GZ</span></button>
+<button id="musikBtn" type="button" aria-label="Putar atau jeda musik" onclick="toggleMusik()"><span class="labelPiringan">GZ</span></button>
 <nav id="menuBawah">
 <a href="#mempelai">MEMPELAI</a><a href="#acara">ACARA</a><a href="#story">STORY</a><a href="#galeri">GALERI</a><a href="#rsvp">RSVP</a>
 </nav>
@@ -202,7 +202,7 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 <p style="letter-spacing:1px">Kepada Yth Bapak / Ibu / Saudara/i</p>
 <h3 id="guestName">Tamu Undangan</h3>
 <p style="letter-spacing:0;font-size:12px;line-height:1.7;max-width:290px">Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di hari bahagia kami.</p>
-<button class="btn" onclick="bukaUndangan()">💌 Buka Undangan</button>
+<button class="btn" type="button" onclick="bukaUndangan()">💌 Buka Undangan</button>
 </div></div>
 <div id="isi">
 <div class="section"><div class="ayat">
@@ -232,7 +232,7 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 <div class="ring"><svg viewBox="0 0 78 78"><circle class="latar" cx="39" cy="39" r="34"/><circle class="isiRing" id="ringM" cx="39" cy="39" r="34"/></svg><div class="angka"><b id="m">0</b><small>MENIT</small></div></div>
 <div class="ring"><svg viewBox="0 0 78 78"><circle class="latar" cx="39" cy="39" r="34"/><circle class="isiRing" id="ringS" cx="39" cy="39" r="34"/></svg><div class="angka"><b id="s">0</b><small>DETIK</small></div></div>
 </div>
-<button class="btn kecil" onclick="simpanKalender()">📅 Simpan ke Kalender</button>
+<button class="btn kecil" type="button" onclick="simpanKalender()">📅 Simpan ke Kalender</button>
 <div class="divider" style="margin-top:28px">💍</div></div>
 
 <div class="section" id="acara"><h2>Save The Date</h2><div class="card">
@@ -308,7 +308,7 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 <h3 style="margin:8px 0">Live Streaming</h3>
 <p style="font-size:13px;line-height:1.8">Buat Bapak/Ibu/Saudara/i yang berhalangan hadir, akad nikah kami bisa disaksikan secara langsung melalui live streaming.</p>
 <p style="font-size:13px;margin-top:8px"><b>Minggu, 12 Maret 2028 • 08.00 WIB</b></p>
-<button class="btn kecil merah" onclick="bukaLive()">▶ Tonton Live Streaming</button>
+<button class="btn kecil merah" type="button" onclick="bukaLive()">▶ Tonton Live Streaming</button>
 </div>
 <div class="divider">💍</div></div>
 
@@ -320,7 +320,7 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 <div class="sisi belakang"><p style="font-size:28px">💳</p><h3>BANK MANDIRI</h3><p style="font-size:16px;letter-spacing:1px"><b>1760002750279</b></p><p>An. Gilang Anjari</p>
 <img class="qrisImg" src="qris-gilang.jpg" alt="QRIS Gilang Anjari" loading="lazy" onerror="this.style.display='none'">
 <p style="font-size:12px">Scan QRIS atau salin nomor rekening</p>
-<button class="btn kecil" onclick="event.stopPropagation();salinRekening('1760002750279','Gilang Anjari')">📋 Salin Nomor Rekening</button></div>
+<button class="btn kecil" type="button" onclick="event.stopPropagation();salinRekening('1760002750279','Gilang Anjari')">📋 Salin Nomor Rekening</button></div>
 </div></div>
 <div class="amplopWrap" onclick="document.getElementById('amplopZahra').classList.toggle('terbuka')">
 <div class="amplop" id="amplopZahra">
@@ -328,7 +328,7 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 <div class="sisi belakang"><p style="font-size:28px">💳</p><h3>BANK MANDIRI</h3><p style="font-size:16px;letter-spacing:1px"><b>1340032614164</b></p><p>An. Zahra Nur Aprini</p>
 <img class="qrisImg" src="qris-zahra.jpg" alt="QRIS Zahra Nur Aprini" loading="lazy" onerror="this.style.display='none'">
 <p style="font-size:12px">Scan QRIS atau salin nomor rekening</p>
-<button class="btn kecil" onclick="event.stopPropagation();salinRekening('1340032614164','Zahra Nur Aprini')">📋 Salin Nomor Rekening</button></div>
+<button class="btn kecil" type="button" onclick="event.stopPropagation();salinRekening('1340032614164','Zahra Nur Aprini')">📋 Salin Nomor Rekening</button></div>
 </div></div>
 <p style="font-size:13px">Terima kasih banyak atas doa & tanda kasihnya 🤍</p>
 <div class="divider" style="margin-top:24px">💍</div></div>
@@ -336,7 +336,7 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 <div class="section" id="rsvp"><h2>Konfirmasi Kehadiran</h2>
 <p style="font-size:13px;line-height:1.7">Kehadiran Bapak/Ibu/Saudara/i sangat berarti bagi kami. Mohon konfirmasi melalui form berikut ya. Setelah kirim, Bapak/Ibu/Saudara/i akan mendapat QR check-in buat ditunjukkan pas hari H.</p>
 <div class="card">
-<form onsubmit="kirimRSVP(event)">
+<form id="formRSVP">
 <input id="namaRSVP" placeholder="Nama Kamu" required>
 <select id="hadirRSVP"><option>Hadir</option><option>Berhalangan</option><option>Masih Ragu</option></select>
 <select id="jumlahRSVP"><option value="1">1 Orang</option><option value="2">2 Orang</option><option value="3">3 Orang</option><option value="4">4 Orang atau lebih</option></select>
@@ -349,6 +349,7 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 <p style="font-size:13px;line-height:1.7;margin:8px 0">Screenshot QR ini ya, tunjukkan ke penerima tamu pas sampai di lokasi.</p>
 <img id="qrPassImg" alt="QR check-in tamu">
 <p id="qrPassNama" style="margin-top:10px"><b></b></p>
+<a id="waRSVPBtn" class="btn kecil hijau" href="#" target="_blank" rel="noopener" style="display:none;margin-top:10px">💬 Kirim Konfirmasi via WhatsApp</a>
 </div>
 <br>
 <button type="button" id="toggleUcapan">Lihat Ucapan ⌄</button>
@@ -380,14 +381,15 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 </div>
 <div class="card">
 <h3>🔗 Generator Link Tamu</h3>
-<p style="font-size:13px;line-height:1.7;margin:8px 0">Ketik nama tamu, link undangan personalnya langsung jadi. Link RSVP langsung loncat ke form konfirmasi, buat ngingetin tamu yang belum ngisi.</p>
+<p style="font-size:13px;line-height:1.7;margin:8px 0">Ketik nama tamu, lalu pilih tujuan link (undangan personal atau langsung ke bagian RSVP).</p>
 <input id="namaTamuGen" placeholder="Contoh: Bapak Budi Santoso" oninput="buatLinkTamu()">
+<select id="modeLinkGen" onchange="buatLinkTamu()">
+  <option value="undangan">Link Undangan Personal</option>
+  <option value="rsvp">Link Langsung RSVP (#rsvp)</option>
+</select>
 <div id="hasilLink"></div>
-<button class="btn kecil" onclick="salinLinkTamu()">📋 Salin Link</button>
-<button class="btn kecil hijau" onclick="kirimLinkWA()">💬 Kirim via WhatsApp</button>
-<br>
-<button class="btn kecil" onclick="salinLinkRSVP()">📋 Salin Link RSVP</button>
-<button class="btn kecil hijau" onclick="kirimLinkRSVPWA()">💬 Kirim Link RSVP via WhatsApp</button>
+<button type="button" class="btn kecil" onclick="salinLinkTamu()">📋 Salin Link</button>
+<button type="button" class="btn kecil hijau" onclick="kirimLinkWA()">💬 Kirim via WhatsApp</button>
 </div>
 <div class="divider">💍</div></div>
 
@@ -403,8 +405,27 @@ body.malam .sisi.belakang{background:#2b2113;color:#f1e4c8}
 <script>
 const VIDEO_ID='';
 const LIVE_URL='';
+const elGuestName=document.getElementById('guestName');
+const elNamaRSVP=document.getElementById('namaRSVP');
+const elHadirRSVP=document.getElementById('hadirRSVP');
+const elJumlahRSVP=document.getElementById('jumlahRSVP');
+const elPesanRSVP=document.getElementById('pesanRSVP');
+const elMusikBtn=document.getElementById('musikBtn');
+const elLagu=document.getElementById('lagu');
+const elLightbox=document.getElementById('lightbox');
+const elLightboxImg=document.getElementById('lightboxImg');
+const elToast=document.getElementById('toast');
+
+function tampilToast(pesan,durasi=3600){
+  elToast.innerHTML=pesan;
+  elToast.classList.add('muncul');
+  clearTimeout(tampilToast._t);
+  tampilToast._t=setTimeout(()=>elToast.classList.remove('muncul'),durasi);
+}
+
 document.body.classList.add('malam');
-setTimeout(()=>{const l=document.getElementById('loading');l.classList.add('hilang');setTimeout(()=>l.remove(),950);},2300);
+setTimeout(()=>{const l=document.getElementById('loading');if(!l)return;l.classList.add('hilang');setTimeout(()=>l.remove(),950);},2300);
+
 document.querySelectorAll('.section > h2').forEach(j=>{
   const kataKata=j.textContent.split(' ');j.textContent='';let urutan=0;
   kataKata.forEach((kata,ki)=>{
@@ -414,11 +435,16 @@ document.querySelectorAll('.section > h2').forEach(j=>{
     if(ki<kataKata.length-1)j.appendChild(document.createTextNode(' '));
   });
 });
+
 const params=new URLSearchParams(window.location.search),to=params.get('to');
-if(to){const n=decodeURIComponent(to.replace(/\+/g,' '));guestName.innerText=n;namaRSVP.value=n;}
+if(to){const n=decodeURIComponent(to.replace(/\+/g,' '));elGuestName.innerText=n;elNamaRSVP.value=n;}
 if(params.get('admin')==='1')document.getElementById('dashboard').style.display='block';
+
 const target=new Date('2028-03-12T08:00:00+07:00').getTime();
-function setRing(id,nilai,maks){document.getElementById(id).style.strokeDashoffset=213.6*(1-nilai/maks);}
+function setRing(id,nilai,maks){
+  const aman=Math.max(0,Math.min(nilai,maks));
+  document.getElementById(id).style.strokeDashoffset=213.6*(1-aman/maks);
+}
 function hitung(){
   const diff=target-Date.now();
   if(diff<=0){
@@ -429,17 +455,19 @@ function hitung(){
   }
   const hari=Math.floor(diff/86400000),jam2=Math.floor(diff/3600000)%24,menit=Math.floor(diff/60000)%60,detik=Math.floor(diff/1000)%60;
   d.innerText=hari;h.innerText=jam2;m.innerText=menit;s.innerText=detik;
-  setRing('ringD',hari%365,365);setRing('ringH',jam2,24);setRing('ringM',menit,60);setRing('ringS',detik,60);
+  setRing('ringD',Math.min(hari,365),365);setRing('ringH',jam2,24);setRing('ringM',menit,60);setRing('ringS',detik,60);
 }
 hitung();setInterval(hitung,1000);
-function mainMusikFade(){lagu.volume=0;const p=lagu.play();if(p)p.catch(()=>{});let v=0;const naik=setInterval(()=>{v+=0.04;if(v>=0.85){v=0.85;clearInterval(naik);}lagu.volume=v;},140);}
+
+function mainMusikFade(){elLagu.volume=0;const p=elLagu.play();if(p)p.catch(()=>{});let v=0;const naik=setInterval(()=>{v+=0.04;if(v>=0.85){v=0.85;clearInterval(naik);}elLagu.volume=v;},140);}
 function bukaUndangan(){
-  document.getElementById('cover').classList.add('buka');
+  const cover=document.getElementById('cover');
+  if(cover)cover.classList.add('buka');
   document.body.classList.add('terbuka');
-  musikBtn.style.display='block';
+  elMusikBtn.style.display='block';
   document.getElementById('menuBawah').style.display='flex';
   mainMusikFade();confettiEmas();suaraSparkle();
-  setTimeout(()=>document.getElementById('cover').remove(),1500);
+  setTimeout(()=>{if(cover)cover.remove();},1500);
   if(location.hash){
     setTimeout(()=>{const tujuan=document.querySelector(location.hash);if(tujuan)tujuan.scrollIntoView({behavior:'smooth'});},1600);
   }else{
@@ -447,46 +475,36 @@ function bukaUndangan(){
   }
 }
 function toggleMusik(){
-  if(lagu.paused){mainMusikFade();musikBtn.classList.remove('berhenti');}
-  else{lagu.pause();musikBtn.classList.add('berhenti');}
+  if(elLagu.paused){mainMusikFade();elMusikBtn.classList.remove('berhenti');}
+  else{elLagu.pause();elMusikBtn.classList.add('berhenti');}
 }
+
 let linkTamu='';
 function buatLinkTamu(){
   const nama=document.getElementById('namaTamuGen').value.trim();
+  const mode=document.getElementById('modeLinkGen').value;
   const hasil=document.getElementById('hasilLink');
-  if(!nama){linkTamu='';hasil.style.display='none';return '';}
-  linkTamu=location.origin+location.pathname+'?to='+encodeURIComponent(nama).replace(/%20/g,'+');
+  if(!nama){linkTamu='';hasil.style.display='none';hasil.innerText='';return '';}
+  const base=location.origin+location.pathname+'?to='+encodeURIComponent(nama).replace(/%20/g,'+');
+  linkTamu=mode==='rsvp'?base+'#rsvp':base;
   hasil.innerText=linkTamu;
   hasil.style.display='block';
   return linkTamu;
 }
 function salinLinkTamu(){
-  if(!buatLinkTamu()){alert('Ketik nama tamunya dulu ya');return;}
-  navigator.clipboard.writeText(linkTamu).then(()=>alert('Link tamu tersalin!'));
+  if(!buatLinkTamu()){tampilToast('Ketik nama tamunya dulu ya');return;}
+  navigator.clipboard.writeText(linkTamu).then(()=>tampilToast('✅ Link tamu tersalin!'));
 }
 function kirimLinkWA(){
   const nama=document.getElementById('namaTamuGen').value.trim();
-  if(!buatLinkTamu()){alert('Ketik nama tamunya dulu ya');return;}
-  const teks='Assalamu\'alaikum Warahmatullahi Wabarakatuh\n\nKepada Yth.\nBapak/Ibu/Saudara/i\n*'+nama+'*\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.\n\n*Gilang Anjari & Zahra Nur Aprini*\nMinggu, 12 Maret 2028\n\nBerikut link undangan kami:\n'+linkTamu+'\n\nMerupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\nWassalamu\'alaikum Warahmatullahi Wabarakatuh';
-  window.open('https://wa.me/?text='+encodeURIComponent(teks),'_blank');
+  const mode=document.getElementById('modeLinkGen').value;
+  if(!buatLinkTamu()){tampilToast('Ketik nama tamunya dulu ya');return;}
+  const teks=mode==='rsvp'
+    ? 'Assalamu\'alaikum '+nama+' 🙏\n\nMohon konfirmasi kehadirannya di pernikahan kami ya, klik link ini untuk langsung ke bagian RSVP:\n'+linkTamu+'\n\nTerima kasih banyak 🤍\nGilang & Zahra'
+    : 'Assalamu\'alaikum Warahmatullahi Wabarakatuh\n\nKepada Yth.\nBapak/Ibu/Saudara/i\n*'+nama+'*\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.\n\n*Gilang Anjari & Zahra Nur Aprini*\nMinggu, 12 Maret 2028\n\nBerikut link undangan kami:\n'+linkTamu+'\n\nMerupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\nWassalamu\'alaikum Warahmatullahi Wabarakatuh';
+  window.open('https://wa.me/?text='+encodeURIComponent(teks),'_blank','noopener');
 }
-function buatLinkRSVP(){
-  const nama=document.getElementById('namaTamuGen').value.trim();
-  if(!nama)return '';
-  return location.origin+location.pathname+'?to='+encodeURIComponent(nama).replace(/%20/g,'+')+'#rsvp';
-}
-function salinLinkRSVP(){
-  const link=buatLinkRSVP();
-  if(!link){alert('Ketik nama tamunya dulu ya');return;}
-  navigator.clipboard.writeText(link).then(()=>alert('Link RSVP tersalin!'));
-}
-function kirimLinkRSVPWA(){
-  const nama=document.getElementById('namaTamuGen').value.trim();
-  const link=buatLinkRSVP();
-  if(!link){alert('Ketik nama tamunya dulu ya');return;}
-  const teks='Assalamu\'alaikum '+nama+' 🙏\n\nMohon konfirmasi kehadirannya di pernikahan kami ya, tinggal klik link ini, langsung ke bagian RSVP:\n'+link+'\n\nTerima kasih banyak 🤍\nGilang & Zahra';
-  window.open('https://wa.me/?text='+encodeURIComponent(teks),'_blank');
-}
+
 document.querySelectorAll('.card.tilt').forEach(kartu=>{
   const gerak=(x,y)=>{
     const r=kartu.getBoundingClientRect();
@@ -504,25 +522,28 @@ document.querySelectorAll('.card.tilt').forEach(kartu=>{
   kartu.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)gerak(t.clientX,t.clientY);},{passive:true});
   kartu.addEventListener('touchend',reset,{passive:true});
 });
+
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
+
 const semuaFoto=[...document.querySelectorAll('.galeri img')];
 let fotoAktif=0;
-function zoomFoto(el){berhentiAuto();fotoAktif=semuaFoto.indexOf(el);tampilFoto();lightbox.style.display='flex';}
-function tampilFoto(){lightboxImg.src=semuaFoto[fotoAktif].src;document.getElementById('nomorFoto').innerText=(fotoAktif+1)+'/'+semuaFoto.length;}
+function zoomFoto(el){berhentiAuto();fotoAktif=semuaFoto.indexOf(el);tampilFoto();elLightbox.style.display='flex';}
+function tampilFoto(){elLightboxImg.src=semuaFoto[fotoAktif].src;document.getElementById('nomorFoto').innerText=(fotoAktif+1)+'/'+semuaFoto.length;}
 function geserFoto(arah){fotoAktif=(fotoAktif+arah+semuaFoto.length)%semuaFoto.length;tampilFoto();}
-function tutupFoto(){lightbox.style.display='none';}
-lightboxImg.addEventListener('click',()=>geserFoto(1));
-lightbox.addEventListener('click',e=>{if(e.target===lightbox)tutupFoto();});
+function tutupFoto(){elLightbox.style.display='none';}
+elLightboxImg.addEventListener('click',()=>geserFoto(1));
+elLightbox.addEventListener('click',e=>{if(e.target===elLightbox)tutupFoto();});
 let sentuhX=null;
-lightbox.addEventListener('touchstart',e=>sentuhX=e.touches[0].clientX,{passive:true});
-lightbox.addEventListener('touchend',e=>{
+elLightbox.addEventListener('touchstart',e=>sentuhX=e.touches[0].clientX,{passive:true});
+elLightbox.addEventListener('touchend',e=>{
   if(sentuhX===null)return;
   const geser=e.changedTouches[0].clientX-sentuhX;
   if(Math.abs(geser)>45)geserFoto(geser<0?1:-1);
   sentuhX=null;
 },{passive:true});
+
 let autoJalan=false,autoFrame=null;
 function mulaiAuto(){
   if(autoJalan)return;autoJalan=true;
@@ -537,15 +558,16 @@ function mulaiAuto(){
 function berhentiAuto(){autoJalan=false;cancelAnimationFrame(autoFrame);}
 window.addEventListener('touchstart',()=>{if(autoJalan)berhentiAuto();},{passive:true});
 window.addEventListener('wheel',()=>{if(autoJalan)berhentiAuto();},{passive:true});
-function salinRekening(nomor,nama){navigator.clipboard.writeText(nomor).then(()=>alert('Nomor rekening Mandiri An. '+nama+' tersalin!'));}
+
+function salinRekening(nomor,nama){navigator.clipboard.writeText(nomor).then(()=>tampilToast('✅ No. rekening Mandiri An. '+nama+' tersalin!'));}
 function putarVideo(){
-  if(!VIDEO_ID){alert('Video prewedding segera hadir ya 🤍');return;}
-  lagu.pause();musikBtn.classList.add('berhenti');
+  if(!VIDEO_ID){tampilToast('Video prewedding segera hadir ya 🤍');return;}
+  elLagu.pause();elMusikBtn.classList.add('berhenti');
   document.getElementById('videoWrap').innerHTML='<iframe src="https://www.youtube.com/embed/'+VIDEO_ID+'?autoplay=1&rel=0" title="Video prewedding Gilang dan Zahra" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
 }
 function bukaLive(){
-  if(!LIVE_URL){alert('Link live streaming akan dibagikan mendekati hari H ya 🤍');return;}
-  window.open(LIVE_URL,'_blank');
+  if(!LIVE_URL){tampilToast('Link live streaming akan dibagikan mendekati hari H ya 🤍');return;}
+  window.open(LIVE_URL,'_blank','noopener');
 }
 function buatQRPass(nama){
   const isi=location.origin+location.pathname+'?checkin='+encodeURIComponent(nama);
@@ -559,13 +581,9 @@ function simpanKalender(){
     +'&dates=20280312T010000Z/20280312T050000Z'
     +'&details='+encodeURIComponent('Akad & Resepsi Gilang Anjari dan Zahra Nur Aprini, bertempat di kediaman mempelai wanita. Patokan: Di depan Alun-Alun Desa Sindanglaut, di samping Toko Ningsih ada sebuah gang. Masuk ke dalam gang sekitar 50 meter, baru sampai di tempat acaranya.')
     +'&location='+encodeURIComponent('Kediaman Mempelai Wanita, Jl. Arif Rahman Hakim, Desa Sindanglaut, Lemahabang, Cirebon');
-  window.open(url,'_blank');
+  window.open(url,'_blank','noopener');
 }
-function kirimRSVP(e){e.preventDefault();
-  buatQRPass(namaRSVP.value.trim());
-  const teks='Halo Gilang & Zahra, saya '+namaRSVP.value+', konfirmasi '+hadirRSVP.value+' ('+jumlahRSVP.value+' orang). Pesan: '+pesanRSVP.value;
-  window.open('https://wa.me/6282120931747?text='+encodeURIComponent(teks),'_blank');
-}
+
 function suaraSparkle(){
   try{
     const ctx=new (window.AudioContext||window.webkitAudioContext)();
@@ -634,9 +652,7 @@ for(let i=0;i<28;i++){
   document.body.appendChild(d);
 }
 const wadahJejak=document.getElementById('jejakEmas');
-let posisiTerakhir=null;
-let antreJejak=[];
-let jejakJalan=false;
+let posisiTerakhir=null,antreJejak=[],jejakJalan=false;
 function gambarTitik(x,y){
   const titik=document.createElement('div');
   const ukuran=2.5+Math.random()*5;
@@ -655,18 +671,12 @@ function prosesJejak(){
   jejakJalan=false;
 }
 function buatJejak(x,y){
-  if(!posisiTerakhir){
-    posisiTerakhir={x:x,y:y};
-    antreJejak.push({x:x,y:y});
-  }else{
-    const dx=x-posisiTerakhir.x;
-    const dy=y-posisiTerakhir.y;
-    const jarak=Math.hypot(dx,dy);
+  if(!posisiTerakhir){posisiTerakhir={x,y};antreJejak.push({x,y});}
+  else{
+    const dx=x-posisiTerakhir.x,dy=y-posisiTerakhir.y,jarak=Math.hypot(dx,dy);
     const langkah=Math.max(1,Math.min(14,Math.floor(jarak/9)));
-    for(let i=1;i<=langkah;i++){
-      antreJejak.push({x:posisiTerakhir.x+dx*i/langkah,y:posisiTerakhir.y+dy*i/langkah});
-    }
-    posisiTerakhir={x:x,y:y};
+    for(let i=1;i<=langkah;i++)antreJejak.push({x:posisiTerakhir.x+dx*i/langkah,y:posisiTerakhir.y+dy*i/langkah});
+    posisiTerakhir={x,y};
   }
   if(!jejakJalan)requestAnimationFrame(prosesJejak);
 }
@@ -681,8 +691,8 @@ window.addEventListener('pointercancel',resetJejak,{passive:true});
 window.addEventListener('touchstart',e=>{const t=e.touches[0];if(t){resetJejak();buatJejak(t.clientX,t.clientY);}},{passive:true});
 window.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)buatJejak(t.clientX,t.clientY);},{passive:true});
 window.addEventListener('touchend',resetJejak,{passive:true});
-let parallaxTarget=0;
-let parallaxSekarang=0;
+
+let parallaxTarget=0,parallaxSekarang=0;
 function animasiParallax(){
   parallaxTarget=Math.max(-82,Math.min(82,-window.scrollY*0.035));
   parallaxSekarang+=(parallaxTarget-parallaxSekarang)*0.065;
@@ -691,6 +701,7 @@ function animasiParallax(){
   requestAnimationFrame(animasiParallax);
 }
 requestAnimationFrame(animasiParallax);
+
 const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('muncul')}),{threshold:.12});
 document.querySelectorAll('.section').forEach(s=>obs.observe(s));
 const menuLinks=[...document.querySelectorAll('#menuBawah a')];
@@ -709,6 +720,7 @@ const obsMenu=new IntersectionObserver(e=>{
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, doc, updateDoc, increment, arrayUnion } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
 const app = initializeApp({
   apiKey: "AIzaSyBAx9KsXQKCtYE28QWhH7Hl07YUSxvFHHM",
   authDomain: "undangan-gilang-zahra.firebaseapp.com",
@@ -718,26 +730,28 @@ const app = initializeApp({
   appId: "1:1063382374647:web:d834dcaf99daa98536dbf2"
 });
 const db = getFirestore(app);
-const form = document.querySelector('#rsvp form');
+const form = document.getElementById('formRSVP');
 const list = document.getElementById('wadahUcapan');
 const tombolToggle = document.getElementById('toggleUcapan');
-let ucapanTerbuka=false;
-let jumlahUcapan=0;
+const waRSVPBtn = document.getElementById('waRSVPBtn');
+
+let ucapanTerbuka = false;
+let jumlahUcapan = 0;
+
 function perbaruiTombolUcapan(){
-  tombolToggle.innerText=ucapanTerbuka
-    ? 'Sembunyikan Ucapan ⌃'
-    : 'Lihat '+jumlahUcapan+' Ucapan ⌄';
+  tombolToggle.innerText = ucapanTerbuka ? 'Sembunyikan Ucapan ⌃' : 'Lihat '+jumlahUcapan+' Ucapan ⌄';
 }
 function bukaUcapan(){
-  ucapanTerbuka=true;
+  ucapanTerbuka = true;
   list.classList.add('terbuka');
   perbaruiTombolUcapan();
 }
 tombolToggle.addEventListener('click',()=>{
-  ucapanTerbuka=!ucapanTerbuka;
+  ucapanTerbuka = !ucapanTerbuka;
   list.classList.toggle('terbuka',ucapanTerbuka);
   perbaruiTombolUcapan();
 });
+
 const esc = s => String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function waktuRelatif(t){
   const detik=(Date.now()-t)/1000;
@@ -760,6 +774,7 @@ function kelasBadge(hadir){
   if(hadir==='Berhalangan')return 'berhalangan';
   return 'ragu';
 }
+
 let balasTerbukaId=null;
 let draftBalas={nama:'',pesan:''};
 list.addEventListener('input',e=>{
@@ -800,18 +815,17 @@ list.addEventListener('click',async e=>{
       const kotak=tombolKirim.closest('.formBalas');
       const nama=kotak.querySelector('.namaBalas').value.trim();
       const pesan=kotak.querySelector('.pesanBalas').value.trim();
-      if(!nama||!pesan){alert('Nama sama balasannya isi dulu ya');return;}
-      await updateDoc(doc(db,'ucapan',id),{
-        balasan:arrayUnion({nama:nama,pesan:pesan,waktu:Date.now()})
-      });
+      if(!nama||!pesan){tampilToast('Nama sama balasannya isi dulu ya');return;}
+      await updateDoc(doc(db,'ucapan',id),{balasan:arrayUnion({nama,pesan,waktu:Date.now()})});
       balasTerbukaId=null;
       draftBalas={nama:'',pesan:''};
     }
   }catch(err){
     console.error(err);
-    alert('Gagal bre, kemungkinan Rules Firebase belum ngizinin update');
+    tampilToast('Gagal update, cek Rules Firebase');
   }
 });
+
 let muatanPertama=true;
 onSnapshot(query(collection(db,'ucapan'), orderBy('createdAt','desc')), snap => {
   jumlahUcapan=snap.size;
@@ -820,10 +834,7 @@ onSnapshot(query(collection(db,'ucapan'), orderBy('createdAt','desc')), snap => 
     snap.docChanges().forEach(perubahan=>{
       if(perubahan.type==='added'){
         const u=perubahan.doc.data();
-        const toast=document.getElementById('toast');
-        toast.innerHTML='💌 <b>'+esc(u.nama)+'</b> baru saja mengirim ucapan';
-        toast.classList.add('muncul');
-        setTimeout(()=>toast.classList.remove('muncul'),4200);
+        tampilToast('💌 <b>'+esc(u.nama)+'</b> baru saja mengirim ucapan',4200);
       }
     });
   }
@@ -860,31 +871,51 @@ onSnapshot(query(collection(db,'ucapan'), orderBy('createdAt','desc')), snap => 
     </div>`;
   }).join('') || '<p style="opacity:.65;font-size:13px;text-align:center">Belum ada ucapan, jadi yang pertama ya</p>';
 });
+
 onSnapshot(collection(db,'checkin'), snap => {
   const el=document.getElementById('statCheckin');
   if(el)el.innerText=snap.size;
 });
-form.addEventListener('submit', async () => {
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const nama = document.getElementById('namaRSVP').value.trim();
+  const hadir = document.getElementById('hadirRSVP').value;
+  const jumlah = document.getElementById('jumlahRSVP').value;
+  const pesan = document.getElementById('pesanRSVP').value.trim();
+  if(!nama){tampilToast('Nama wajib diisi ya');return;}
+
   bukaUcapan();
-  try {
-    await addDoc(collection(db,'ucapan'), {
-      nama: document.getElementById('namaRSVP').value.trim(),
-      hadir: document.getElementById('hadirRSVP').value,
-      jumlah: document.getElementById('jumlahRSVP').value,
-      pesan: document.getElementById('pesanRSVP').value.trim(),
-      like: 0,
-      balasan: [],
-      createdAt: serverTimestamp()
+  window.buatQRPass(nama);
+
+  const teksWA = 'Halo Gilang & Zahra, saya '+nama+', konfirmasi '+hadir+' ('+jumlah+' orang). Pesan: '+pesan;
+  waRSVPBtn.href = 'https://wa.me/6282120931747?text='+encodeURIComponent(teksWA);
+  waRSVPBtn.style.display = 'inline-block';
+
+  try{
+    await addDoc(collection(db,'ucapan'),{
+      nama,hadir,jumlah,pesan,like:0,balasan:[],createdAt:serverTimestamp()
     });
-  } catch(e) { console.error(e); }
+    tampilToast('✅ RSVP & ucapan tersimpan!');
+  }catch(err){
+    console.error(err);
+    tampilToast('Gagal simpan ke server, tapi QR tetap tampil.');
+  }
 });
+
 const namaCheckin = new URLSearchParams(location.search).get('checkin');
 if(namaCheckin){
-  try{
-    await addDoc(collection(db,'checkin'),{nama:namaCheckin,createdAt:serverTimestamp()});
-    alert('Selamat datang, '+namaCheckin+' 🤍 Check-in berhasil, silakan masuk ya.');
-  }catch(e){
-    alert('Selamat datang, '+namaCheckin+' 🤍');
+  const kunciCheckin = 'checkin_done_'+namaCheckin.toLowerCase();
+  if(!sessionStorage.getItem(kunciCheckin)){
+    try{
+      await addDoc(collection(db,'checkin'),{nama:namaCheckin,createdAt:serverTimestamp()});
+      sessionStorage.setItem(kunciCheckin,'1');
+      tampilToast('🤍 Selamat datang, '+esc(namaCheckin)+'! Check-in berhasil.',5000);
+    }catch(err){
+      tampilToast('🤍 Selamat datang, '+esc(namaCheckin)+'!',5000);
+    }
+  }else{
+    tampilToast('🤍 Selamat datang kembali, '+esc(namaCheckin)+'!',4000);
   }
 }
 </script>
