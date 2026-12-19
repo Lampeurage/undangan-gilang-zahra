@@ -32,10 +32,39 @@ body.malam input,body.malam textarea,body.malam select{background:#2b2113;color:
 @keyframes zoom{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes kilau{to{background-position:-220% center}}
 @keyframes glow{0%,100%{box-shadow:0 8px 22px rgba(138,100,20,.35)}50%{box-shadow:0 8px 38px rgba(185,138,53,.85)}}
-.monogram{width:86px;height:86px;flex:none;aspect-ratio:1;border:2px solid #ffffff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:34px;color:#ffffff;margin-bottom:16px;background:rgba(74,52,25,.38);box-shadow:0 0 0 6px rgba(255,255,255,.25),0 0 24px rgba(255,233,168,.55);text-shadow:0 2px 10px rgba(58,40,16,.95)}
-.monogram.gelap{color:#a67c2e;border-color:#c9a24b;background:#fff8e7;margin:0 auto 14px;text-shadow:none;box-shadow:0 0 0 6px rgba(201,162,75,.16)}
-.cover-isi .monogram{width:72px!important;height:72px!important;min-width:72px;min-height:72px;flex:0 0 72px;font-size:28px;margin-top:24px;margin-bottom:8px}
-body.malam .monogram.gelap{background:#2b2113;color:#f3d98b}
+
+.monogram{
+  width:86px;
+  height:86px;
+  flex:none;
+  aspect-ratio:1;
+  border:2px solid #ffffff;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  line-height:1;
+  font-family:'Great Vibes', cursive;
+  font-size:32px;
+  color:#ffffff;
+  padding-right:7px;
+  box-sizing:border-box;
+}
+
+.monogram.gelap{
+  border-color:#8a6d3b;
+  color:#8a6d3b;
+}
+
+.cover-isi .monogram{
+  width:72px!important;
+  height:72px!important;
+  min-width:72px;
+  min-height:72px;
+  font-size:26px;
+  padding-right:5px;
+}
 .btn{background:linear-gradient(135deg,#b98a35,#8a6414);color:#fff8eb;border:none;padding:14px 28px;border-radius:30px;font-size:16px;cursor:pointer;margin-top:16px;animation:glow 2.4s ease-in-out infinite;text-decoration:none;display:inline-block;position:relative;z-index:2}
 .btn.kecil{animation:none;padding:12px 22px;font-size:14px;box-shadow:0 8px 22px rgba(138,100,20,.3)}
 .btn.hijau{background:#25D366;display:inline-flex;align-items:center;justify-content:center;gap:8px}
