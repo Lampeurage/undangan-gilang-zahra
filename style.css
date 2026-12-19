@@ -32,29 +32,32 @@ body.malam input,body.malam textarea,body.malam select{background:#2b2113;color:
 @keyframes zoom{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes kilau{to{background-position:-220% center}}
 @keyframes glow{0%,100%{box-shadow:0 8px 22px rgba(138,100,20,.35)}50%{box-shadow:0 8px 38px rgba(185,138,53,.85)}}
-
 .monogram{
-  width:86px;
-  height:86px;
+  width:110px;
+  height:110px;
   flex:none;
   aspect-ratio:1;
-  border:2px solid #ffffff;
-  border-radius:50%;
+  margin:24px auto;
   display:flex;
   align-items:center;
   justify-content:center;
   text-align:center;
   line-height:1;
+  border:2px solid #d4af6a;
+  outline:1px solid #d4af6a;
+  outline-offset:5px;
+  border-radius:50%;
+  background:rgba(0,0,0,0.35);
   font-family:'Great Vibes', cursive;
-  font-size:32px;
-  color:#ffffff;
-  padding-right:7px;
+  font-size:44px;
+  color:#e8c87a;
+  padding-right:0;
   box-sizing:border-box;
 }
 
 .monogram.gelap{
-  border-color:#8a6d3b;
-  color:#8a6d3b;
+  border-color:#d4af6a;
+  color:#e8c87a;
 }
 
 .cover-isi .monogram{
@@ -63,14 +66,14 @@ body.malam input,body.malam textarea,body.malam select{background:#2b2113;color:
   min-width:72px;
   min-height:72px;
   font-size:26px;
-  padding-right:5px;
+  outline-offset:3px;
 }
 .btn{background:linear-gradient(135deg,#b98a35,#8a6414);color:#fff8eb;border:none;padding:14px 28px;border-radius:30px;font-size:16px;cursor:pointer;margin-top:16px;animation:glow 2.4s ease-in-out infinite;text-decoration:none;display:inline-block;position:relative;z-index:2}
 .btn.kecil{animation:none;padding:12px 22px;font-size:14px;box-shadow:0 8px 22px rgba(138,100,20,.3)}
 .btn.hijau{background:#25D366;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn.merah{background:#c0392b}
 .icon-wa{width:18px;height:18px;flex:none;fill:#fff}
-.section{padding:46px 20px;max-width:700px;margin:auto;opacity:0;transform:translateY(36px) scale(.97);filter:blur(10px);transition:opacity 1.1s ease,transform 1.1s ease,filter 1.1s ease;position:relative}
+.section{p 20px;max-width:700px;margin:auto;opacity:0;transform:translateY(36px) scale(.97);filter:blur(10px);transition:opacity 1.1s ease,transform 1.1s ease,filter 1.1s ease;position:relative}
 .section.muncul{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
 .card{background:rgba(255,255,255,.94);border:1px solid #eadfc8;border-radius:22px;padding:30px 25px;margin:15px 0;box-shadow:0 8px 28px rgba(120,90,30,.09);position:relative;overflow:hidden}
 .card:before,.card:after{content:"❀";position:absolute;font-size:54px;color:rgba(201,162,75,.22);line-height:1}
