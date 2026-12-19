@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bersihkan Ucapan</title>
+<style>body{font-family:sans-serif;text-align:center;padding:40px;background:#1d1509;color:#fff}button{padding:14px 24px;border:none;border-radius:20px;background:#c0392b;color:#fff;font-size:16px;cursor:pointer}</style>
+</head>
+<body>
+<h2>Hapus Semua Ucapan</h2>
+<p id="status">Klik tombol di bawah buat cek jumlah ucapan dulu.</p>
+<button id="cekBtn">Cek Jumlah Ucapan</button><br><br>
+<button id="hapusBtn">🗑️ Hapus Semua Sekarang</button>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getFirestore, collection, getDocs, doc, writeBatch } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const app = initializeApp({apiKey: "AIzaSyBAx9KsXQKCtYE28QWhH7Hl07YUSxvFHHM",authDomain: "undangan-gilang-zahra.firebaseapp.com",projectId: "undangan-gilang-zahra",storageBucket: "undangan-gilang-zahra.firebasestorage.app",messagingSenderId: "1063382374647",appId: "1:1063382374647:web:d834dcaf99daa98536dbf2"});
+const db = getFirestore(app);
+const status = document.getElementById('status');
+document.getElementById('cekBtn').onclick = async () => {
+  const snap = await getDocs(collection(db, 'ucapan'));
+  status.innerText = 'Ada ' + snap.size + ' ucapan di Firebase.';
+};
+document.getElementById('hapusBtn').onclick = async () => {
+  if (!confirm('Yakin hapus SEMUA ucapan? Ini tidak bisa dibalikin!')) return;
+  status.innerText = 'Lagi menghapus...';
+  const snap = await getDocs(collection(db, 'ucapan'));
+  const batch = writeBatch(db);
+  snap.forEach((item) => batch.delete(doc(db, 'ucapan', item.id)));
+  await batch.commit();
+  status.innerText = 'Beres! ' + snap.size + ' ucapan sudah dihapus. Cek lagi undangan lu.';
+};
+</script>
+</body>
+</html>
